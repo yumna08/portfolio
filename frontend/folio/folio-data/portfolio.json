@@ -1,0 +1,134 @@
+{
+  "name": "Siham Yimam",
+  "role": "Software Developer",
+  "location": "Ethiopia",
+  "city": "Addis Ababa, Ethiopia",
+  "email": "sihamyimam13@gmail.com",
+  "phone": "+251919464343",
+  "tagline": "Building scalable web applications and clean digital products that make an impact.",
+  "bio": "Full-stack developer building web apps with React, Next.js, and Node.js. I enjoy turning ideas into clean, functional software.",
+  "cvUrl": "/SIHAM_YIMAM_CV.pdf",
+  "education": {
+    "title": "Self-Taught Developer",
+    "school": "Independent Learning",
+    "period": "2020 – Present"
+  },
+  "approach": "Minimal / Functional / Scalable",
+  "links": {
+    "github": "https://github.com/yumna08",
+    "linkedin": "https://www.linkedin.com/in/siham-yimam-191719366",
+    "telegram": "https://t.me/sihu53"
+  },
+  "skills": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "MongoDB",
+    "TailwindCSS",
+    "Express",
+    "Git"
+  ],
+  "projects": [
+    {
+      "id": "ecommerce",
+      "title": "E-Commerce Platform",
+      "description": "A full-stack e-commerce platform built with modern web technologies.",
+      "tags": [
+        "Full-Stack",
+        "E-Commerce",
+        "Next.js"
+      ],
+      "color": "#6366f1",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/yumna08/Ecommercethis",
+      "imageUrl": "/ecommerce_final.png"
+    },
+    {
+      "id": "mastewal",
+      "title": "Mastewal (RAG)",
+      "description": "A Retrieval-Augmented Generation (RAG) based AI application.",
+      "tags": [
+        "AI",
+        "RAG",
+        "Next.js"
+      ],
+      "color": "#06b6d4",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/yumna08/mastewal",
+      "imageUrl": "/mastewal.svg"
+    },
+    {
+      "id": "bms",
+      "title": "BMS",
+      "description": "Bootcamp Management System service.",
+      "tags": [
+        "Node.js",
+        "Express",
+        "API"
+      ],
+      "color": "#10b981",
+      "liveUrl": "https://bootcamp-management-frontend.vercel.app/",
+      "githubUrl": ""
+    },
+    {
+      "id": "movienight",
+      "title": "MovieNight",
+      "description": "A movie discovery and tracking application.",
+      "tags": [
+        "React",
+        "API",
+        "Frontend"
+      ],
+      "color": "#f59e0b",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/yumna08/MovieNight",
+      "imageUrl": "/movie.png"
+    },
+    {
+      "id": "login",
+      "title": "Red (Auth System)",
+      "description": "Authentication and authorization system implementation.",
+      "tags": [
+        "Security",
+        "Auth"
+      ],
+      "color": "#ef4444",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/yumna08/Red"
+    },
+    {
+      "id": "mental-health",
+      "title": "Tsinat (Mental Health)",
+      "description": "A mental health awareness and support platform.",
+      "tags": [
+        "Frontend",
+        "UI/UX",
+        "Social Good"
+      ],
+      "color": "#8b5cf6",
+      "liveUrl": "https://tsinat.netlify.app/",
+      "githubUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Freelance Full-Stack Developer",
+      "company": "Self-Employed",
+      "type": "Freelance",
+      "period": "2025 – Present",
+      "location": "Ethiopia · Remote",
+      "description": "Custom web apps for clients, full lifecycle from design to deployment."
+    },
+    {
+      "role": "Backend Developer Intern",
+      "company": "Tech Startup",
+      "type": "Internship",
+      "period": "2025 – 2026",
+      "location": "Ethiopia · Hybrid",
+      "description": "REST APIs with Node.js, PostgreSQL schemas, frontend integration."
+    }
+  ]
+}

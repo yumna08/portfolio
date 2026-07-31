@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0ea5e9" />
+  <rect x="32" y="32" width="576" height="296" rx="24" fill="#0284c7" />
+  <text x="320" y="190" fill="#ffffff" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="middle">Mastewal</text>
+  <text x="320" y="235" fill="#dbeafe" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Retrieval Augmented Generation</text>
+</svg>
