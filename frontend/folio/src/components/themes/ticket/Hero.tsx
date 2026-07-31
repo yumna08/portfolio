@@ -68,7 +68,7 @@ export default function TicketHero({ profile }: TicketHeroProps) {
               <button type="button" onClick={() => scrollTo("projects")}>
                 {t("ticket.viewItinerary")}
               </button>
-              <a href={profile.cvUrl} download>
+              <a href={profile.cvUrl || "/SIHAM_YIMAM_CV.pdf"} download="SIHAM_YIMAM_CV.pdf" target="_blank" rel="noopener noreferrer">
                 {t("ticket.collectCv")}
               </a>
             </div>

@@ -219,8 +219,10 @@ const Hero = ({ profile }: HeroProps) => {
               {t("hero.viewWork")}
             </button>
             <a
-              href={profile.cvUrl}
-              download
+              href={profile.cvUrl || "/SIHAM_YIMAM_CV.pdf"}
+              download="SIHAM_YIMAM_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-3 border border-white/30 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition hover:-translate-y-1"
             >
               {t("hero.downloadCv")}
