@@ -85,8 +85,18 @@ export default function TicketHero({ profile }: TicketHeroProps) {
               </a>
               <a href={`mailto:${profile.email}`}>{t("ticket.email")}</a>
             </div>
+
+            {/* Vintage Ink Stamps Row (above tear-line) */}
+            <div className="ticket-hero__stamps-row" aria-hidden="true">
+              <InkStamp label="VERIFIED" variant="navy" className="ticket-hero__badge-stamp ticket-hero__badge-stamp--1" />
+              <InkStamp label="OPEN TO WORK" variant="red" className="ticket-hero__badge-stamp ticket-hero__badge-stamp--2" />
+              <InkStamp label="REMOTE READY" variant="navy" className="ticket-hero__badge-stamp ticket-hero__badge-stamp--3" />
+            </div>
           </motion.div>
         </div>
+
+        {/* Perforated Tear-Line Perforations */}
+        <div className="ticket-hero__perforation" aria-hidden="true" />
 
         <div className="ticket-hero__barcode" aria-hidden="true">
           <span className="ticket-barcode" />

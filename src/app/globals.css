@@ -503,10 +503,50 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   text-underline-offset: 3px;
 }
 
-.ticket-hero__barcode {
+.ticket-hero__stamps-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.ticket-hero__badge-stamp {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.5rem;
+  border-style: double;
+  border-width: 3px;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.05), inset 0 0 2px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.ticket-hero__badge-stamp--1 {
+  transform: rotate(-3deg);
+}
+
+.ticket-hero__badge-stamp--2 {
+  transform: rotate(4deg);
+}
+
+.ticket-hero__badge-stamp--3 {
+  transform: rotate(-2deg);
+}
+
+.ticket-hero__perforation {
+  width: 100%;
+  height: 12px;
   margin-top: 1.5rem;
-  padding-top: 0.85rem;
-  border-top: 1px dashed var(--ticket-line);
+  margin-bottom: 0.25rem;
+  background-image: radial-gradient(circle at 6px 6px, var(--ticket-line) 2.5px, transparent 3px);
+  background-size: 14px 12px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.65;
+}
+
+.ticket-hero__barcode {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
