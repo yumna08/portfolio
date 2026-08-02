@@ -110,7 +110,8 @@ export default function Projects({ profile }: ProjectsProps) {
                         src={project.imageUrl}
                         alt={project.title}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        unoptimized
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   ) : (
@@ -201,8 +202,8 @@ export default function Projects({ profile }: ProjectsProps) {
                     src={selectedProject.imageUrl}
                     alt={selectedProject.title}
                     fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    unoptimized
+                    className="object-cover object-top"
                   />
                 </div>
               )}

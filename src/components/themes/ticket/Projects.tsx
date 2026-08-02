@@ -137,9 +137,10 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
                             <Image
                               src={project.imageUrl}
                               alt={project.title}
-                              width={640}
-                              height={360}
-                              className="h-auto w-full object-cover"
+                              width={1280}
+                              height={720}
+                              unoptimized
+                              className="h-auto w-full object-cover object-top"
                             />
                           </div>
                         ) : null}

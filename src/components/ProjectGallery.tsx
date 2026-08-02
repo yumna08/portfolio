@@ -52,8 +52,8 @@ export default function ProjectGallery({ profile }: ProjectGalleryProps) {
                           src={project.imageUrl}
                           alt={project.title}
                           fill
-                          className="object-cover opacity-85 transition-transform duration-700 group-hover:scale-110"
-                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          unoptimized
+                          className="object-cover object-top opacity-90 transition-transform duration-700 group-hover:scale-105"
                         />
                       </motion.div>
                     )}
