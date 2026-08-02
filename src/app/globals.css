@@ -851,31 +851,32 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 }
 
 .departures-board {
-  background: #1f1a14;
-  color: #f4ead7;
-  border: 1.5px solid var(--ticket-ink);
-  padding: 0.85rem;
-  box-shadow: 0 8px 24px var(--ticket-shadow), inset 0 0 35px rgba(0, 0, 0, 0.4);
+  background: var(--ticket-paper);
+  color: var(--ticket-ink);
+  border: 1px solid var(--ticket-line);
+  padding: 1rem;
+  box-shadow: 0 8px 24px var(--ticket-shadow);
   border-radius: 2px;
 }
 
 .departures-board__header,
 .departures-board__row {
   display: grid;
-  grid-template-columns: 3rem 1fr 4.5rem;
+  grid-template-columns: 3rem 1fr 4.8rem;
   gap: 0.5rem;
   align-items: center;
-  padding: 0.6rem 0.45rem;
+  padding: 0.65rem 0.5rem;
   font-family: var(--font-ticket-mono), monospace;
   font-size: 0.72rem;
 }
 
 .departures-board__header {
-  color: #c4b59d;
-  letter-spacing: 0.14em;
+  color: var(--ticket-carbon);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  border-bottom: 1px dashed rgba(244, 234, 215, 0.25);
+  border-bottom: 1px dashed var(--ticket-line);
   margin-bottom: 0.35rem;
+  font-weight: 600;
 }
 
 .departures-board__row {
@@ -883,45 +884,68 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   text-align: left;
   background: transparent;
   border: none;
+  border-bottom: 1px dashed var(--ticket-line);
   color: inherit;
   cursor: pointer;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.departures-board__row:last-child {
+  border-bottom: none;
 }
 
 .departures-board__row:hover {
-  background: rgba(244, 234, 215, 0.1);
-  animation: departures-flicker 0.35s steps(2) 1;
+  background: color-mix(in srgb, var(--ticket-kraft) 12%, var(--ticket-paper));
 }
 
 .departures-board__row.is-active {
-  background: rgba(155, 44, 44, 0.3);
-  outline: 1px solid rgba(244, 234, 215, 0.3);
+  background: color-mix(in srgb, var(--ticket-kraft) 22%, var(--ticket-paper));
+  font-weight: bold;
+  border-left: 3px solid var(--ticket-stamp-red);
+  padding-left: 0.4rem;
 }
 
 .departures-board__title {
-  font-family: var(--font-ticket-display), Courier, monospace;
-  font-size: 0.95rem;
+  font-family: var(--font-ticket-display), "Courier Prime", Courier, monospace;
+  font-size: 0.98rem;
   letter-spacing: 0.04em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--ticket-ink);
 }
 
 .departures-board__status {
-  letter-spacing: 0.08em;
+  font-family: var(--font-ticket-mono), monospace;
+  letter-spacing: 0.1em;
   font-size: 0.65rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  display: inline-block;
+  justify-self: end;
+  text-transform: uppercase;
 }
 
 .departures-board__status.status-live {
-  color: #7dcea0;
+  color: var(--ticket-stamp-red);
+  border-color: var(--ticket-stamp-red);
+  background: color-mix(in srgb, var(--ticket-stamp-red) 10%, transparent);
 }
 
 .departures-board__status.status-repo {
-  color: #85c1e9;
+  color: var(--ticket-stamp-navy);
+  border-color: var(--ticket-stamp-navy);
+  background: color-mix(in srgb, var(--ticket-stamp-navy) 10%, transparent);
 }
 
 .departures-board__status.status-hold {
-  color: #f5b041;
+  color: var(--ticket-kraft);
+  border-color: var(--ticket-kraft);
+  background: color-mix(in srgb, var(--ticket-kraft) 10%, transparent);
 }
 
 @keyframes departures-flicker {

@@ -21,9 +21,9 @@ export default function DeparturesBoard({
   const { t } = useLanguage();
 
   function statusFor(project: { liveUrl?: string; githubUrl?: string }) {
-    if (project.liveUrl) return t("ticket.statusLive");
-    if (project.githubUrl) return t("ticket.statusRepo");
-    return t("ticket.statusHold");
+    if (project.liveUrl) return { label: t("ticket.statusLive"), type: "status-live" };
+    if (project.githubUrl) return { label: t("ticket.statusRepo"), type: "status-repo" };
+    return { label: t("ticket.statusHold"), type: "status-hold" };
   }
 
   return (
@@ -31,10 +31,10 @@ export default function DeparturesBoard({
       <div className="departures-board__header" aria-hidden="true">
         <span>FLT</span>
         <span>{t("departures.destination")}</span>
-        <span>{t("departures.status")}</span>
+        <span className="justify-self-end">{t("departures.status")}</span>
       </div>
       {projects.map((project, index) => {
-        const status = statusFor(project);
+        const { label: statusLabel, type: statusType } = statusFor(project);
         const isActive = activeId === project.id;
         return (
           <button
@@ -48,8 +48,8 @@ export default function DeparturesBoard({
               {String(index + 1).padStart(2, "0")}
             </span>
             <span className="departures-board__title">{project.title}</span>
-            <span className={`departures-board__status status-live`}>
-              {status}
+            <span className={`departures-board__status ${statusType}`}>
+              {statusLabel}
             </span>
           </button>
         );
