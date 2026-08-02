@@ -527,27 +527,36 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-hero__actions button,
 .ticket-hero__actions a,
-.ticket-contact__form button {
+.ticket-hero__actions button,
+.ticket-hero__actions a,
+.ticket-contact__form button,
+.ticket-project-details__links a {
   appearance: none;
   border: 1.5px solid var(--ticket-ink);
   background: var(--ticket-paper);
   color: var(--ticket-ink);
-  padding: 0.65rem 1rem;
-  font-family: var(--font-ticket-mono), monospace;
+  padding: 0.65rem 1.1rem;
+  font-family: var(--font-ticket-mono), ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 2px 2px 0 var(--ticket-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ticket-hero__actions button:hover,
 .ticket-hero__actions a:hover,
-.ticket-contact__form button:hover {
+.ticket-contact__form button:hover,
+.ticket-project-details__links a:hover {
   background: var(--ticket-ink);
   color: var(--ticket-paper);
   transform: translateY(-2px);
+  box-shadow: 3px 3px 0 var(--ticket-kraft);
 }
 
 .ticket-hero__actions button:focus-visible,
@@ -618,7 +627,9 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 }
 
 .ticket-section {
-  padding: 3rem 1rem;
+  padding: 3.5rem 1rem;
+  border-top: 1px dashed var(--ticket-line);
+  position: relative;
 }
 
 .ticket-section__inner {
@@ -627,19 +638,24 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 }
 
 .ticket-section__header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
 .ticket-section__header p {
-  margin: 0 0 0.35rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ticket-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--ticket-carbon);
 }
 
 .ticket-section__header h2 {
   margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
   color: var(--ticket-ink);
 }
 
@@ -671,6 +687,8 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 .ticket-about__approach {
   font-family: var(--font-ticket-mono), monospace;
   font-size: 0.85rem;
+  border-top: 1px dashed var(--ticket-line);
+  padding-top: 0.75rem;
 }
 
 .ticket-about__facts {
@@ -681,8 +699,9 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-about__facts > div {
   background: var(--ticket-paper);
-  border: 1px dashed var(--ticket-line);
+  border: 1px solid var(--ticket-line);
   padding: 1rem 1.1rem;
+  box-shadow: 0 4px 16px var(--ticket-shadow);
 }
 
 .ticket-about__facts dt {
@@ -698,7 +717,8 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--ticket-ink);
-  font-family: var(--font-ticket-display), Courier, monospace;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-weight: 600;
 }
 
 .ticket-skills-groups {
@@ -721,7 +741,9 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-skills-group__header h3 {
   margin: 0;
-  font-size: 1rem;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ticket-ink);
 }
@@ -768,17 +790,17 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 @media (min-width: 960px) {
   .ticket-projects {
-    grid-template-columns: minmax(240px, 320px) 1fr;
+    grid-template-columns: minmax(260px, 340px) 1fr;
     align-items: start;
   }
 }
 
 .departures-board {
-  background: #1a1612;
-  color: #f0e6d2;
-  border: 2px solid #3a3028;
-  padding: 0.75rem;
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+  background: var(--ticket-paper);
+  color: var(--ticket-ink);
+  border: 1px solid var(--ticket-line);
+  padding: 0.85rem;
+  box-shadow: 0 8px 24px var(--ticket-shadow);
 }
 
 .departures-board__header,
@@ -787,17 +809,18 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   grid-template-columns: 3rem 1fr 4.5rem;
   gap: 0.5rem;
   align-items: center;
-  padding: 0.55rem 0.4rem;
+  padding: 0.6rem 0.4rem;
   font-family: var(--font-ticket-mono), monospace;
   font-size: 0.72rem;
 }
 
 .departures-board__header {
-  color: #b8a890;
-  letter-spacing: 0.12em;
+  color: var(--ticket-carbon);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(240, 230, 210, 0.2);
-  margin-bottom: 0.25rem;
+  border-bottom: 1px dashed var(--ticket-line);
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.5rem;
 }
 
 .departures-board__row {
@@ -805,28 +828,27 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   text-align: left;
   background: transparent;
   border: none;
-  color: inherit;
+  color: var(--ticket-ink);
   cursor: pointer;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  border-bottom: 1px dotted var(--ticket-line);
+  transition: background 0.15s ease;
 }
 
 .departures-board__row:hover {
-  background: rgba(240, 230, 210, 0.08);
-  animation: departures-flicker 0.35s steps(2) 1;
+  background: color-mix(in srgb, var(--ticket-bg) 60%, transparent);
 }
 
 .departures-board__row.is-active {
-  background: rgba(155, 44, 44, 0.25);
-  outline: 1px solid rgba(240, 230, 210, 0.25);
+  background: color-mix(in srgb, var(--ticket-kraft) 15%, var(--ticket-paper));
+  outline: 1px solid var(--ticket-ink);
 }
 
 .departures-board__title {
-  font-family: var(--font-ticket-display), Courier, monospace;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ticket-ink);
+  letter-spacing: 0.03em;
 }
 
 .departures-board__status {
@@ -835,15 +857,16 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 }
 
 .departures-board__status.status-live {
-  color: #7dcea0;
+  color: var(--ticket-stamp-navy);
+  font-weight: 600;
 }
 
 .departures-board__status.status-repo {
-  color: #85c1e9;
+  color: var(--ticket-carbon);
 }
 
 .departures-board__status.status-hold {
-  color: #f5b041;
+  color: var(--ticket-stamp-red);
 }
 
 @keyframes departures-flicker {
@@ -1224,7 +1247,18 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-experience__title-row h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ticket-ink);
+}
+
+.ticket-project-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ticket-ink);
 }
 
 .ticket-experience__company {
@@ -1287,6 +1321,7 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 .ticket-contact__details a,
 .ticket-contact__details span:last-child {
   color: var(--ticket-ink);
+  font-family: var(--font-ticket-mono), monospace;
   text-decoration: none;
   word-break: break-word;
 }
@@ -1308,26 +1343,29 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-contact__form input,
 .ticket-contact__form textarea {
-  font-family: var(--font-ticket-display), Courier, monospace;
-  font-size: 1rem;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-size: 0.95rem;
   letter-spacing: normal;
   text-transform: none;
   color: var(--ticket-ink);
-  background: color-mix(in srgb, var(--ticket-bg) 55%, white);
+  background: color-mix(in srgb, var(--ticket-bg) 40%, white);
   border: 1px solid var(--ticket-line);
   padding: 0.7rem 0.8rem;
+  box-shadow: inset 0 1px 2px rgba(42, 33, 24, 0.05);
 }
 
 .ticket-contact__ok {
   margin: 0;
   color: var(--ticket-stamp-navy);
   font-size: 0.9rem;
+  font-family: var(--font-ticket-mono), monospace;
 }
 
 .ticket-contact__err {
   margin: 0;
   color: var(--ticket-stamp-red);
   font-size: 0.9rem;
+  font-family: var(--font-ticket-mono), monospace;
 }
 
 .ticket-footer {
@@ -1343,8 +1381,11 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-footer__brand {
   margin: 0 0 0.75rem;
-  font-size: 1.1rem;
+  font-family: var(--font-ticket-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 1.2rem;
   letter-spacing: 0.08em;
+  color: var(--ticket-ink);
 }
 
 .ticket-footer__links {
