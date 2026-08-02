@@ -97,21 +97,21 @@ export default function TicketHero({ profile }: TicketHeroProps) {
           </motion.div>
         </div>
 
-        <div className="ticket-hero__barcode" aria-label="Ticket verification and QR code">
+        <div className="ticket-hero__barcode" aria-label="Ticket verification">
           <div className="flex items-center gap-3">
             <span className="ticket-barcode" aria-hidden="true" />
             <span className="font-mono">{t("ticket.serial")} · SIHAMYIMAM-6</span>
           </div>
 
-          <div className="ticket-hero__qr-stamp flex flex-col items-center border border-[var(--ticket-ink)] p-1.5 bg-[var(--ticket-paper)] shadow-sm">
+          <div className="ticket-hero__qr-stamp flex flex-col items-center border border-[var(--ticket-ink)]/50 p-1 bg-[var(--ticket-paper)]">
             <QRCodeSVG
               value={siteUrl}
-              size={48}
+              size={42}
               bgColor="transparent"
               fgColor="#2a2118"
               level="L"
             />
-            <span className="mt-1 font-mono text-[7.5px] uppercase tracking-widest text-[var(--ticket-muted)] select-none">
+            <span className="mt-0.5 font-mono text-[7px] uppercase tracking-widest text-[var(--ticket-muted)] select-none">
               SCAN TO BOARD
             </span>
           </div>
