@@ -18,6 +18,10 @@ export default function Projects({ profile }: ProjectsProps) {
 
   const getProjectDesc = (id: string, fallback: string) => {
     switch (id) {
+      case "helpdesk":
+        return t("projects.helpdeskDesc");
+      case "ava":
+        return t("projects.avaDesc");
       case "bms":
         return t("projects.bmsDesc");
       case "ecommerce":

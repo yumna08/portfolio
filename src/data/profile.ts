@@ -36,6 +36,26 @@ export const defaultProfile: PortfolioProfile = {
   ],
   projects: [
     {
+      id: "helpdesk",
+      title: "Help Desk",
+      description: "A comprehensive support ticket and help desk management system.",
+      tags: ["Full-Stack", "Support", "Next.js"],
+      color: "#3b82f6",
+      liveUrl: "https://help-desk-wheat-chi.vercel.app/login?from=%2F",
+      githubUrl: "https://github.com/yumna08/helpDesk",
+      imageUrl: "/helpdesk.png",
+    },
+    {
+      id: "ava",
+      title: "AVA Luxury",
+      description: "A luxury brand showcase platform built with elegant design and interactive UI.",
+      tags: ["Frontend", "UI/UX", "Next.js"],
+      color: "#e11d48",
+      liveUrl: "https://ava-luxury-website.vercel.app/",
+      githubUrl: "",
+      imageUrl: "/AVA.png",
+    },
+    {
       id: "bms",
       title: "BMS Backend",
       description: "Bootcamp Management System backend service.",
