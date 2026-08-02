@@ -508,19 +508,11 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   padding-top: 0.85rem;
   border-top: 1px dashed var(--ticket-line);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   font-size: 0.65rem;
   color: var(--ticket-muted);
-}
-
-.ticket-hero__qr-stamp {
-  border: 1.5px solid var(--ticket-ink);
-  background-color: var(--ticket-paper);
-  padding: 0.35rem;
-  box-shadow: 2px 2px 0px var(--ticket-line);
 }
 
 .ticket-barcode {
