@@ -8,21 +8,21 @@
   --theme-focus: #ffffff;
 }
 
-/* ─── Ticket theme tokens ─── */
+/* ─── Ticket theme tokens (Museum ivory & ink) ─── */
 [data-theme="ticket"] {
-  --background: #e8dcc8;
-  --foreground: #2a2118;
-  --ticket-bg: #e8dcc8;
-  --ticket-paper: #f4ead7;
-  --ticket-kraft: #8b6914;
-  --ticket-ink: #2a2118;
-  --ticket-stamp-red: #9b2c2c;
-  --ticket-stamp-navy: #1e3a5f;
-  --ticket-carbon: #3d5a80;
-  --ticket-muted: #5c4a3a;
-  --ticket-line: rgba(42, 33, 24, 0.18);
-  --ticket-shadow: rgba(42, 33, 24, 0.18);
-  --theme-focus: #9b2c2c;
+  --background: #f4f0e8;
+  --foreground: #2c2825;
+  --ticket-bg: #f4f0e8;
+  --ticket-paper: #fbf9f4;
+  --ticket-kraft: #a09382;
+  --ticket-ink: #2c2825;
+  --ticket-stamp-red: #8c3a32;
+  --ticket-stamp-navy: #3b5e60;
+  --ticket-carbon: #486566;
+  --ticket-muted: #6b6056;
+  --ticket-line: rgba(44, 40, 37, 0.14);
+  --ticket-shadow: rgba(44, 40, 37, 0.08);
+  --theme-focus: #8c3a32;
 }
 
 @theme inline {
@@ -98,8 +98,8 @@ html[data-theme="ticket"] body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
   mix-blend-mode: multiply;
