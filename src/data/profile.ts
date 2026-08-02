@@ -38,7 +38,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "helpdesk",
       title: "Help Desk",
-      description: "A comprehensive support ticket and help desk management system.",
+      description: "A full-stack IT support ticket and help desk management platform. Features end-to-end ticket submission, status tracking, automated notification workflows, role-based access control (RBAC), and administrative management dashboards for resolving customer inquiries efficiently.",
       tags: ["Full-Stack", "Support", "Next.js"],
       color: "#3b82f6",
       liveUrl: "https://help-desk-wheat-chi.vercel.app/login?from=%2F",
@@ -48,7 +48,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "ava",
       title: "AVA Luxury",
-      description: "A luxury brand showcase platform built with elegant design and interactive UI.",
+      description: "An elegant, high-end luxury brand showcase web application. Built with modern Next.js architecture, responsive gallery layouts, silky smooth micro-animations, premium dark-mode aesthetics, and interactive product highlights for high-conversion user engagement.",
       tags: ["Frontend", "UI/UX", "Next.js"],
       color: "#e11d48",
       liveUrl: "https://ava-luxury-website.vercel.app/",
@@ -58,7 +58,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "bms",
       title: "BMS Full Project",
-      description: "Bootcamp Management System full-stack application and service.",
+      description: "A complete end-to-end Bootcamp Management System for educational institutions. Manages student enrollments, course module progression, instructor assignments, attendance logging, dynamic reporting, and robust REST API services.",
       tags: ["Full-Stack", "Node.js", "Express", "React"],
       color: "#10b981",
       liveUrl: "https://bootcamp-management-frontend.vercel.app/",
@@ -68,7 +68,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "ecommerce",
       title: "E-Commerce Platform",
-      description: "A full-stack e-commerce platform built with modern web technologies.",
+      description: "A feature-rich full-stack e-commerce store with real-time product filtering, interactive shopping cart, secure user authentication, checkout workflows, order tracking, and responsive design optimized across mobile and desktop devices.",
       tags: ["Full-Stack", "E-Commerce", "Next.js"],
       color: "#6366f1",
       liveUrl: "https://ecommerce-9nadv2qeo-siham-s-projects-145c507d.vercel.app/",
@@ -78,7 +78,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "mastewal",
       title: "Mastewal (RAG)",
-      description: "A Retrieval-Augmented Generation (RAG) based AI application.",
+      description: "An advanced Retrieval-Augmented Generation (RAG) AI application. Leverages LLM integration, LangChain workflows, and vector document indexing to perform semantic context search and deliver accurate, context-aware answers to user queries.",
       tags: ["AI", "RAG", "Next.js"],
       color: "#06b6d4",
       liveUrl: "https://mastewal-one.vercel.app/login",
@@ -88,7 +88,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "movienight",
       title: "MovieNight",
-      description: "A movie discovery and tracking application.",
+      description: "A modern movie exploration and discovery application powered by the TMDB API. Includes real-time movie search, trending film carousels, genre categorizations, detailed cast & review summaries, and custom watchlists.",
       tags: ["React", "API", "Frontend"],
       color: "#f59e0b",
       liveUrl: "",
@@ -98,7 +98,7 @@ export const defaultProfile: PortfolioProfile = {
     {
       id: "mental-health",
       title: "Tsinat (Mental Health)",
-      description: "A mental health awareness and support platform.",
+      description: "A compassionate mental health and emotional well-being awareness platform. Provides accessible self-care guidance, crisis support contact directories, wellness resources, and community encouragement within a calming, accessible design.",
       tags: ["Frontend", "UI/UX", "Social Good"],
       color: "#8b5cf6",
       liveUrl: "https://tsinat.netlify.app/",
