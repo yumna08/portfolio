@@ -15,7 +15,6 @@ export default function Projects({ profile }: ProjectsProps) {
   const { t } = useLanguage();
   const projects = profile.projects;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const getProjectDesc = (id: string, fallback: string) => {
     switch (id) {
@@ -37,18 +36,6 @@ export default function Projects({ profile }: ProjectsProps) {
         return fallback;
     }
   };
-
-  // Derive filter categories from tags
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    projects.forEach((p) => p.tags.forEach((t) => set.add(t)));
-    return ["all", ...Array.from(set)];
-  }, [projects]);
-
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === "all") return projects;
-    return projects.filter((p) => p.tags.includes(activeCategory));
-  }, [projects, activeCategory]);
 
   const selectedProject = useMemo(
     () => (selectedIndex === null ? null : projects[selectedIndex]),
@@ -79,7 +66,7 @@ export default function Projects({ profile }: ProjectsProps) {
 
   return (
     <section id="projects" className="relative overflow-hidden border-t border-white/10 bg-black py-24">
-      {/* Grid pattern background accent */}
+      {/* Subtle grid background */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]" />
 
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -97,162 +84,140 @@ export default function Projects({ profile }: ProjectsProps) {
 
       <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <FadeInSection>
-          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-white/10 pb-8">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/50 mb-2">
-                {"// Selected Works"}
+                {"// Featured Work"}
               </p>
               <h2 className="text-4xl font-black uppercase tracking-[0.15em] text-white md:text-5xl">
                 {t("projects.title")}
               </h2>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-gray-400 font-mono">
-              Production-ready web applications, AI search tools, and full-stack systems built for performance and security.
+              Production-ready web applications, AI tools, and full-stack systems built for scale, performance, and security.
             </p>
-          </div>
-
-          {/* Filter Pills */}
-          <div className="mb-10 flex flex-wrap gap-2 border-b border-white/10 pb-6">
-            {categories.map((cat) => (
-              <button
-                type="button"
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 font-mono text-xs uppercase tracking-widest transition-all ${
-                  activeCategory === cat
-                    ? "bg-white text-black font-bold shadow-lg"
-                    : "border border-white/15 bg-white/5 text-white/60 hover:border-white/40 hover:text-white"
-                }`}
-              >
-                {cat === "all" ? t("projects.all") : cat}
-              </button>
-            ))}
           </div>
         </FadeInSection>
 
         {/* Projects Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
-              const originalIndex = projects.findIndex((p) => p.id === project.id);
-              const translatedDesc = getProjectDesc(project.id, project.description);
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, index) => {
+            const translatedDesc = getProjectDesc(project.id, project.description);
 
-              return (
-                <motion.article
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, delay: index * 0.05 }}
-                  className="group relative flex flex-col justify-between overflow-hidden border border-white/10 bg-[#090909] transition-all duration-500 hover:border-white/40 hover:shadow-[0_0_25px_rgba(255,255,255,0.07)]"
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className="group relative flex flex-col justify-between overflow-hidden border border-white/10 bg-[#080808] transition-all duration-500 hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.08)]"
+              >
+                {/* Header Strip with Index & Main Tag */}
+                <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 font-mono text-xs text-white/40 bg-white/[0.02]">
+                  <span className="tracking-widest text-white/80 font-bold">
+                    #{String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="truncate max-w-[140px] uppercase text-[10px] tracking-wider text-white/50">
+                    {project.tags[0] || "Project"}
+                  </span>
+                </div>
+
+                {/* Project Screenshot / Thumbnail */}
+                <div
+                  onClick={() => setSelectedIndex(index)}
+                  className="relative h-52 w-full cursor-pointer overflow-hidden bg-black"
                 >
-                  {/* Top Bar with Number & Primary Tag */}
-                  <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 font-mono text-xs text-white/40 bg-white/[0.02]">
-                    <span className="tracking-widest text-white/70">
-                      #{String(originalIndex + 1).padStart(2, "0")}
-                    </span>
-                    <span className="truncate max-w-[150px] uppercase text-[10px] tracking-wider text-white/50">
-                      {project.tags[0] || "System"}
+                  {project.imageUrl ? (
+                    <Image
+                      src={project.imageUrl}
+                      alt={project.title}
+                      fill
+                      unoptimized
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105 group-hover:brightness-110"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-mono text-xs text-white/30">
+                      PREVIEW
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-80" />
+
+                  {/* Hover Quick View Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="border border-white bg-black px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-white shadow-xl transition hover:bg-white hover:text-black">
+                      {t("projects.viewProject")}
                     </span>
                   </div>
+                </div>
 
-                  {/* Image Container */}
-                  <div
-                    onClick={() => setSelectedIndex(originalIndex)}
-                    className="relative h-52 w-full cursor-pointer overflow-hidden bg-black"
-                  >
-                    {project.imageUrl ? (
-                      <Image
-                        src={project.imageUrl}
-                        alt={project.title}
-                        fill
-                        unoptimized
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105 group-hover:brightness-110"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center font-mono text-xs text-white/30">
-                        IMAGE PREVIEW
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-transparent opacity-80" />
+                {/* Body Content */}
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <h3
+                      onClick={() => setSelectedIndex(index)}
+                      className="cursor-pointer text-xl font-bold uppercase tracking-wide text-white transition hover:text-white/80"
+                    >
+                      {project.title}
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-gray-400 line-clamp-3 font-sans">
+                      {translatedDesc}
+                    </p>
+                  </div>
 
-                    {/* Hover Overlay Button */}
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-                      <span className="border border-white bg-black px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-white transition hover:bg-white hover:text-black">
-                        {t("projects.viewProject")}
+                  {/* Tech Tags */}
+                  <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white/60"
+                      >
+                        {tag}
                       </span>
-                    </div>
+                    ))}
                   </div>
 
-                  {/* Body Content */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <h3
-                        onClick={() => setSelectedIndex(originalIndex)}
-                        className="cursor-pointer text-xl font-bold uppercase tracking-wide text-white transition hover:text-white/80"
+                  {/* External Links */}
+                  <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4">
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 text-center border border-white/20 bg-white/5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white transition hover:bg-white hover:text-black"
                       >
-                        {project.title}
-                      </h3>
-                      <p className="mt-2.5 text-xs leading-relaxed text-gray-400 line-clamp-3 font-sans">
-                        {translatedDesc}
-                      </p>
-                    </div>
+                        {t("projects.liveDemo")} ↗
+                      </a>
+                    ) : null}
 
-                    {/* Tech Tags */}
-                    <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-white/60"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* External Link Buttons */}
-                    <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4">
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 text-center border border-white/20 bg-white/5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white transition hover:bg-white hover:text-black"
-                        >
-                          {t("projects.liveDemo")} ↗
-                        </a>
-                      ) : null}
-
-                      {project.githubUrl ? (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 text-center border border-white/20 bg-white/5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white hover:text-black"
-                        >
-                          {t("projects.sourceCode")}
-                        </a>
-                      ) : null}
-
-                      <button
-                        type="button"
-                        onClick={() => setSelectedIndex(originalIndex)}
-                        className="border border-white/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/60 transition hover:bg-white/10 hover:text-white"
-                        title="Expand Details"
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 text-center border border-white/20 bg-white/5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white hover:text-black"
                       >
-                        ℹ
-                      </button>
-                    </div>
+                        {t("projects.sourceCode")}
+                      </a>
+                    ) : null}
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIndex(index)}
+                      className="border border-white/20 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/60 transition hover:bg-white/10 hover:text-white"
+                      title="Expand Details"
+                    >
+                      ℹ
+                    </button>
                   </div>
-                </motion.article>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Detail Modal / Drawer */}
+      {/* Case Study Modal Drawer */}
       <AnimatePresence>
         {selectedProject && selectedIndex !== null && (
           <>
