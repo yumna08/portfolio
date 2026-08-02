@@ -13,20 +13,28 @@ export default function TicketExperience({ profile }: TicketExperienceProps) {
 
   const experiences = [
     {
-      role: t("experience.freelanceRole"),
-      company: t("experience.freelanceCompany"),
-      period: t("experience.freelancePeriod"),
-      location: t("experience.freelanceLoc"),
-      description: t("experience.freelanceDesc"),
-      type: "contract",
-    },
-    {
       role: t("experience.internRole"),
       company: t("experience.internCompany"),
       period: t("experience.internPeriod"),
       location: t("experience.internLoc"),
       description: t("experience.internDesc"),
       type: "internship",
+    },
+    {
+      role: t("experience.trackerRole"),
+      company: t("experience.trackerCompany"),
+      period: t("experience.trackerPeriod"),
+      location: t("experience.trackerLoc"),
+      description: t("experience.trackerDesc"),
+      type: "backend",
+    },
+    {
+      role: t("experience.freelanceRole"),
+      company: t("experience.freelanceCompany"),
+      period: t("experience.freelancePeriod"),
+      location: t("experience.freelanceLoc"),
+      description: t("experience.freelanceDesc"),
+      type: "solutions",
     },
   ];
 

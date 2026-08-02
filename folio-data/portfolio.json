@@ -1,35 +1,50 @@
 {
   "name": "Siham Yimam",
-  "role": "Software Developer",
+  "role": "Software Developer | AI Specialist",
   "location": "Ethiopia",
   "city": "Addis Ababa, Ethiopia",
   "email": "sihamyimam13@gmail.com",
-  "phone": "+251919464343",
-  "tagline": "Building scalable web applications and clean digital products that make an impact.",
-  "bio": "Full-stack developer building web apps with React, Next.js, and Node.js. I enjoy turning ideas into clean, functional software.",
+  "phone": "+251 91 946 4343",
+  "tagline": "Manual work doesn't scale. I help businesses turn messy processes into AI agents, RAG systems, and full-stack applications that run themselves.",
+  "bio": "Full-Stack Developer & AI Specialist with hands-on experience building scalable, secure web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Delivered 5+ production-ready projects spanning marketplace platforms, management systems, and AI-powered applications. Built an AI assistant integrating the Gemini API with a custom RAG pipeline, cutting response retrieval time by 40%. First-place hackathon winner.",
   "cvUrl": "/SIHAM_YIMAM_CV.pdf",
   "education": {
-    "title": "Self-Taught Developer",
-    "school": "Independent Learning",
-    "period": "2020 – Present"
+    "title": "B.Sc. in Software Engineering",
+    "school": "Adama Science and Technology University (ASTU)",
+    "period": "2024 – 2028"
   },
-  "approach": "Minimal / Functional / Scalable",
+  "approach": "AI Agents / RAG Systems / Full-Stack Automation",
   "links": {
     "github": "https://github.com/yumna08",
     "linkedin": "https://www.linkedin.com/in/siham-yimam-191719366",
     "telegram": "https://t.me/sihu53"
   },
   "skills": [
-    "React",
-    "Next.js",
+    "JavaScript",
     "TypeScript",
-    "Node.js",
     "Python",
-    "PostgreSQL",
+    "C++",
+    "React.js",
+    "Next.js",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "PHP",
+    "FastAPI",
     "MongoDB",
-    "TailwindCSS",
-    "Express",
-    "Git"
+    "PostgreSQL",
+    "MySQL",
+    "Gemini API",
+    "OpenAI",
+    "LangChain",
+    "LangGraph",
+    "Vector Embeddings",
+    "RAG Architecture",
+    "n8n",
+    "Semantic Search",
+    "Git",
+    "Docker",
+    "RESTful API Design"
   ],
   "projects": [
     {
@@ -61,6 +76,21 @@
       "imageUrl": "/AVA.png"
     },
     {
+      "id": "bms",
+      "title": "BMS Full Project",
+      "description": "A complete end-to-end Bootcamp Management System for educational institutions. Manages student enrollments, course module progression, instructor assignments, attendance logging, dynamic reporting, and robust REST API services.",
+      "tags": [
+        "Full-Stack",
+        "Node.js",
+        "Express",
+        "React"
+      ],
+      "color": "#10b981",
+      "liveUrl": "https://bootcamp-management-frontend.vercel.app/",
+      "githubUrl": "",
+      "imageUrl": "/BMSpp.png"
+    },
+    {
       "id": "ecommerce",
       "title": "E-Commerce Platform",
       "description": "A feature-rich full-stack e-commerce store with real-time product filtering, interactive shopping cart, secure user authentication, checkout workflows, order tracking, and responsive design optimized across mobile and desktop devices.",
@@ -87,20 +117,6 @@
       "liveUrl": "https://mastewal-one.vercel.app/login",
       "githubUrl": "https://github.com/yumna08/mastewal",
       "imageUrl": "/mastewal.png"
-    },
-    {
-      "id": "bms",
-      "title": "BMS Full Project",
-      "description": "A complete end-to-end Bootcamp Management System for educational institutions. Manages student enrollments, course module progression, instructor assignments, attendance logging, dynamic reporting, and robust REST API services.",
-      "tags": [
-        "Node.js",
-        "Express",
-        "API"
-      ],
-      "color": "#10b981",
-      "liveUrl": "https://bootcamp-management-frontend.vercel.app/",
-      "githubUrl": "",
-      "imageUrl": "/BMSpp.png"
     },
     {
       "id": "movienight",
@@ -133,20 +149,28 @@
   ],
   "experience": [
     {
-      "role": "Freelance Full-Stack Developer",
-      "company": "Self-Employed",
+      "role": "Software Development Intern",
+      "company": "Information Network Security Administration (INSA)",
+      "type": "Internship",
+      "period": "2026 – Present",
+      "location": "Addis Ababa, Ethiopia",
+      "description": "Collaborated with a 5-developer team to build scalable web applications and deliver secure software features on tight sprint cycles. Participated in Agile code reviews, reducing rework by 20% through early feedback."
+    },
+    {
+      "role": "Backend Developer",
+      "company": "Tracker",
+      "type": "Backend",
+      "period": "2025 – Present",
+      "location": "Addis Ababa, Ethiopia",
+      "description": "Implemented a JWT-based authentication & authorization system securing 100+ users. Designed 10+ RESTful APIs with role-based access control (RBAC) and optimized database queries, improving endpoint response times by 30%."
+    },
+    {
+      "role": "AI & Full-Stack Solutions Developer",
+      "company": "Freelance / Self-Employed",
       "type": "Freelance",
       "period": "2025 – Present",
       "location": "Ethiopia · Remote",
-      "description": "Custom web apps for clients, full lifecycle from design to deployment."
-    },
-    {
-      "role": "Backend Developer Intern",
-      "company": "Tech Startup",
-      "type": "Internship",
-      "period": "2025 – 2026",
-      "location": "Ethiopia · Hybrid",
-      "description": "REST APIs with Node.js, PostgreSQL schemas, frontend integration."
+      "description": "Architecting custom AI agents, RAG document search engines, workflow automations (n8n/Python), and full-stack web applications for international clients."
     }
   ]
 }
