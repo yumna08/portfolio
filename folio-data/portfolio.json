@@ -70,9 +70,9 @@
         "Next.js"
       ],
       "color": "#6366f1",
-      "liveUrl": "",
+      "liveUrl": "https://ecommerce-9nadv2qeo-siham-s-projects-145c507d.vercel.app/",
       "githubUrl": "https://github.com/yumna08/Ecommercethis",
-      "imageUrl": "/ecommerce_final.png"
+      "imageUrl": "/Ecommerce_final.png"
     },
     {
       "id": "mastewal",
@@ -84,13 +84,13 @@
         "Next.js"
       ],
       "color": "#06b6d4",
-      "liveUrl": "",
+      "liveUrl": "https://mastewal-one.vercel.app/login",
       "githubUrl": "https://github.com/yumna08/mastewal",
-      "imageUrl": "/mastewal.svg"
+      "imageUrl": "/mastewal.png"
     },
     {
       "id": "bms",
-      "title": "BMS",
+      "title": "BMS Full Project",
       "description": "Bootcamp Management System service.",
       "tags": [
         "Node.js",
@@ -99,7 +99,8 @@
       ],
       "color": "#10b981",
       "liveUrl": "https://bootcamp-management-frontend.vercel.app/",
-      "githubUrl": ""
+      "githubUrl": "",
+      "imageUrl": "/BMSpp.png"
     },
     {
       "id": "movienight",
@@ -116,18 +117,6 @@
       "imageUrl": "/movie.png"
     },
     {
-      "id": "login",
-      "title": "Red (Auth System)",
-      "description": "Authentication and authorization system implementation.",
-      "tags": [
-        "Security",
-        "Auth"
-      ],
-      "color": "#ef4444",
-      "liveUrl": "",
-      "githubUrl": "https://github.com/yumna08/Red"
-    },
-    {
       "id": "mental-health",
       "title": "Tsinat (Mental Health)",
       "description": "A mental health awareness and support platform.",
@@ -138,7 +127,8 @@
       ],
       "color": "#8b5cf6",
       "liveUrl": "https://tsinat.netlify.app/",
-      "githubUrl": ""
+      "githubUrl": "",
+      "imageUrl": "/tsinat.png"
     }
   ],
   "experience": [

@@ -57,9 +57,9 @@ export const defaultProfile: PortfolioProfile = {
     },
     {
       id: "bms",
-      title: "BMS Backend",
-      description: "Bootcamp Management System backend service.",
-      tags: ["Node.js", "Express", "API"],
+      title: "BMS Full Project",
+      description: "Bootcamp Management System full-stack application and service.",
+      tags: ["Full-Stack", "Node.js", "Express", "React"],
       color: "#10b981",
       liveUrl: "https://bootcamp-management-frontend.vercel.app/",
       imageUrl: "/BMSpp.png",
@@ -73,7 +73,7 @@ export const defaultProfile: PortfolioProfile = {
       color: "#6366f1",
       liveUrl: "https://ecommerce-9nadv2qeo-siham-s-projects-145c507d.vercel.app/",
       githubUrl: "https://github.com/yumna08/Ecommercethis",
-      imageUrl: "/ecommerce_final.png",
+      imageUrl: "/Ecommerce_final.png",
     },
     {
       id: "mastewal",
@@ -83,7 +83,7 @@ export const defaultProfile: PortfolioProfile = {
       color: "#06b6d4",
       liveUrl: "https://mastewal-one.vercel.app/login",
       githubUrl: "https://github.com/yumna08/mastewal",
-      imageUrl: "/mastewal.svg",
+      imageUrl: "/mastewal.png",
     },
     {
       id: "movienight",
@@ -94,15 +94,6 @@ export const defaultProfile: PortfolioProfile = {
       liveUrl: "",
       githubUrl: "https://github.com/yumna08/MovieNight",
       imageUrl: "/movie.png",
-    },
-    {
-      id: "login",
-      title: "Red (Auth System)",
-      description: "Authentication and authorization system implementation.",
-      tags: ["Security", "Auth"],
-      color: "#ef4444",
-      liveUrl: "",
-      githubUrl: "https://github.com/yumna08/Red",
     },
     {
       id: "mental-health",
