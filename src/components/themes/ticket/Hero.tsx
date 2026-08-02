@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { QRCodeSVG } from "qrcode.react";
 import type { PortfolioProfile } from "@/lib/portfolio-schema";
 import InkStamp from "./InkStamp";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -12,6 +14,13 @@ type TicketHeroProps = {
 
 export default function TicketHero({ profile }: TicketHeroProps) {
   const { t } = useLanguage();
+  const [siteUrl, setSiteUrl] = useState("https://sihamyimam.vercel.app");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setSiteUrl(window.location.origin);
+    }
+  }, []);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -88,9 +97,24 @@ export default function TicketHero({ profile }: TicketHeroProps) {
           </motion.div>
         </div>
 
-        <div className="ticket-hero__barcode" aria-hidden="true">
-          <span className="ticket-barcode" />
-          <span className="font-mono">{t("ticket.serial")} · SIHAMYIMAM-6</span>
+        <div className="ticket-hero__barcode" aria-label="Ticket verification and QR code">
+          <div className="flex items-center gap-3">
+            <span className="ticket-barcode" aria-hidden="true" />
+            <span className="font-mono">{t("ticket.serial")} · SIHAMYIMAM-6</span>
+          </div>
+
+          <div className="ticket-hero__qr-stamp flex flex-col items-center border border-[var(--ticket-ink)] p-1.5 bg-[var(--ticket-paper)] shadow-sm">
+            <QRCodeSVG
+              value={siteUrl}
+              size={48}
+              bgColor="transparent"
+              fgColor="#2a2118"
+              level="L"
+            />
+            <span className="mt-1 font-mono text-[7.5px] uppercase tracking-widest text-[var(--ticket-muted)] select-none">
+              SCAN TO BOARD
+            </span>
+          </div>
         </div>
       </div>
     </section>
