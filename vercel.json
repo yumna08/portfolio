@@ -1,6 +1,0 @@
-{
-  "buildCommand": "cd frontend/folio && npm run build",
-  "outputDirectory": "frontend/folio/.next",
-  "installCommand": "cd frontend/folio && npm install",
-  "framework": "nextjs"
-}
