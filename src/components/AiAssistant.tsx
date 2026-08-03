@@ -59,7 +59,7 @@ export default function AiAssistant() {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: cleanPrompt }),
+        body: JSON.stringify({ question: cleanPrompt, messages }),
       });
 
       const data = (await response.json()) as {

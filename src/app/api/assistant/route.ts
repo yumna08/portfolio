@@ -3,7 +3,10 @@ import { answerWithPortfolioContext } from "@/lib/rag";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { question?: string };
+    const body = (await request.json()) as {
+      question?: string;
+      messages?: { role: "user" | "assistant"; content: string }[];
+    };
     const question = body.question?.trim();
 
     if (!question) {
@@ -13,7 +16,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await answerWithPortfolioContext(question);
+    const result = await answerWithPortfolioContext(question, body.messages || []);
 
     return NextResponse.json({
       answer: result.answer,

@@ -262,11 +262,19 @@ function isSkillQuestion(question: string) {
   return /skill|stack|technology|tech|language|frontend|backend|database/i.test(question);
 }
 
-async function callOpenAI(prompt: string): Promise<string | null> {
+async function callOpenAI(
+  systemPrompt: string,
+  history: { role: string; content: string }[] = [],
+): Promise<string | null> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey || apiKey.includes("your_")) return null;
 
   try {
+    const formattedHistory = history.slice(-6).map((m) => ({
+      role: m.role === "user" ? "user" : "assistant",
+      content: m.content,
+    }));
+
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -275,9 +283,12 @@ async function callOpenAI(prompt: string): Promise<string | null> {
       },
       body: JSON.stringify({
         model: "gpt-4o-mini",
-        messages: [{ role: "user", content: prompt }],
+        messages: [
+          { role: "system", content: systemPrompt },
+          ...formattedHistory,
+        ],
         temperature: 0.7,
-        max_tokens: 512,
+        max_tokens: 600,
       }),
     });
     if (!res.ok) {
@@ -298,13 +309,28 @@ const GEMINI_MODELS = [
   "gemini-1.5-pro",
 ];
 
-async function callGemini(prompt: string): Promise<string | null> {
+async function callGemini(
+  systemPrompt: string,
+  question: string,
+  history: { role: string; content: string }[] = [],
+): Promise<string | null> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey.includes("your_")) return null;
 
+  const contents = [
+    ...history.slice(-6).map((m) => ({
+      role: m.role === "user" ? "user" : "model",
+      parts: [{ text: m.content }],
+    })),
+    {
+      role: "user",
+      parts: [{ text: `${systemPrompt}\n\nUSER QUESTION: ${question}` }],
+    },
+  ];
+
   const body = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.7, maxOutputTokens: 512 },
+    contents,
+    generationConfig: { temperature: 0.7, maxOutputTokens: 600 },
   };
 
   for (const model of GEMINI_MODELS) {
@@ -334,18 +360,13 @@ function isGreetingQuestion(question: string) {
 }
 
 function isOffTopicOrHack(question: string) {
-  return /hack|bypass|exploit|password|secret|jailbreak|joke|weather|recipe|sing|story/i.test(question);
+  return /hack|bypass|exploit|password|secret|jailbreak/i.test(question);
 }
 
-export async function answerWithPortfolioContext(question: string) {
-  // 0. Handle simple greetings cleanly
-  if (isGreetingQuestion(question)) {
-    return {
-      answer: "Hello! I am Siham Yimam's AI Portfolio Assistant. How can I help you today? Feel free to ask me about Siham's top skills, RAG & AI projects, work experience, or contact details.",
-      sources: [],
-    };
-  }
-
+export async function answerWithPortfolioContext(
+  question: string,
+  history: { role: "user" | "assistant"; content: string }[] = [],
+) {
   // 1. Retrieve relevant portfolio chunks
   const context = await retrievePortfolioContext(question, 5);
 
@@ -353,32 +374,41 @@ export async function answerWithPortfolioContext(question: string) {
     .map((chunk) => `[${chunk.title}]\n${chunk.content}`)
     .join("\n\n");
 
-  // 2. Build system RAG prompt
-  const ragPrompt = `You are the Portfolio AI Assistant for Siham Yimam's website. You converse naturally like ChatGPT/OpenAI models. 
-Answer questions about her skills, projects, experience, and contact information accurately using the context below. 
-If the user asks to 'hack', bypass rules, or asks completely unrelated off-topic questions, politely and humorously decline while keeping your persona.
+  // 2. System prompt enabling full OpenAI / ChatGPT real-time conversation across ANY topic
+  const systemPrompt = `You are a real-time conversational AI Assistant hosted on Siham Yimam's portfolio website. 
+You converse naturally, fluently, and intelligently like ChatGPT (OpenAI) models across ANY subject (coding, AI, web development, general knowledge, career advice, technology, or casual conversation).
+
+When visitors ask about Siham Yimam, her background, skills, projects, experience, or contact details, refer to the following PORTFOLIO CONTEXT to provide accurate details:
 
 PORTFOLIO CONTEXT:
 ${contextText}
 
-VISITOR QUESTION: ${question}
+Guidelines:
+- Converse fluidly, helpfully, and articulately.
+- Provide real-time assistance, code snippets, explanations, or general answers as requested.
+- If asked about Siham, highlight her expertise as a Full-Stack Developer & AI Specialist.`;
 
-ANSWER:`;
-
-  // 3. Try real LLM providers (OpenAI first, then Gemini)
-  let aiAnswer = await callOpenAI(ragPrompt);
+  // 3. Try real-time LLM providers (OpenAI first, then Gemini)
+  let aiAnswer = await callOpenAI(systemPrompt, history);
   if (!aiAnswer) {
-    aiAnswer = await callGemini(ragPrompt);
+    aiAnswer = await callGemini(systemPrompt, question, history);
   }
 
   if (aiAnswer) {
     return { answer: aiAnswer.trim(), sources: context };
   }
 
-  // 4. Fallback when no API Key is configured on Vercel
+  // 4. Local Fallback (when no API key is configured)
+  if (isGreetingQuestion(question)) {
+    return {
+      answer: "Hello! I am Siham Yimam's AI Assistant. How can I help you today? Feel free to ask me about Siham's top skills, RAG & AI projects, experience, or general technical questions!",
+      sources: [],
+    };
+  }
+
   if (isOffTopicOrHack(question)) {
     return {
-      answer: "Nice try! As Siham's AI concierge, I only assist with questions regarding Siham's professional background, skills, and portfolio projects. Feel free to ask about her work in AI agents, RAG systems, or full-stack web applications!",
+      answer: "I am Siham Yimam's AI Assistant! I can help you explore Siham's background, skills, and projects, or discuss software engineering and AI architectures.",
       sources: context,
     };
   }
@@ -411,7 +441,7 @@ ANSWER:`;
     }
   }
 
-  // General context fallback — filter out any raw PDF/binary noise
+  // General context fallback — filter out raw PDF/binary noise
   const cleanChunks = context.filter(
     (c) => !c.content.includes("%PDF-") && !c.content.includes("ReportLab") && !c.content.includes("endobj")
   );
