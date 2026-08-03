@@ -286,7 +286,7 @@ async function callGemini(prompt: string): Promise<string | null> {
       if (!res.ok) {
         const err = await res.json().catch(() => ({})) as { error?: { message?: string; status?: string } };
         console.warn(`Gemini ${model} call failed with status ${res.status}:`, err?.error?.message || err);
-        continue; // Try next available model
+        continue;
       }
       const data = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -299,7 +299,19 @@ async function callGemini(prompt: string): Promise<string | null> {
   return null;
 }
 
+function isGreetingQuestion(question: string) {
+  return /^(hello|hi|hey|greetings|good\s*(morning|afternoon|evening)|hola|selam|who\s*are\s*you)/i.test(question.trim());
+}
+
 export async function answerWithPortfolioContext(question: string) {
+  // 0. Handle simple greetings cleanly
+  if (isGreetingQuestion(question)) {
+    return {
+      answer: "Hello! I am Siham Yimam's AI Portfolio Assistant. How can I help you today? Feel free to ask me about Siham's top skills, RAG & AI projects, work experience, or contact details.",
+      sources: [],
+    };
+  }
+
   // 1. Retrieve the most relevant portfolio chunks (RAG retrieval step)
   const context = await retrievePortfolioContext(question, 5);
 
@@ -361,12 +373,15 @@ ANSWER:`;
     }
   }
 
-  // General context fallback
-  const compiled = context.map((c) => c.content).join(" ");
+  // General context fallback — filter out any raw PDF/binary noise
+  const cleanChunks = context.filter(
+    (c) => !c.content.includes("%PDF-") && !c.content.includes("ReportLab") && !c.content.includes("endobj")
+  );
+  const compiled = cleanChunks.map((c) => c.content).join(" ");
   return {
-    answer: compiled.length > 0
+    answer: compiled.length > 30
       ? compiled.slice(0, 500)
       : "Siham Yimam is a Full-Stack Developer & AI Specialist building scalable web applications and AI RAG pipelines.",
-    sources: context,
+    sources: cleanChunks,
   };
 }

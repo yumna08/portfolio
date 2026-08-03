@@ -41,18 +41,38 @@ export async function readRagDocuments() {
     const entries = await fs.readdir(ragDir, { withFileTypes: true });
     const files = entries.filter((entry) => entry.isFile());
 
-    return await Promise.all(
+    const docs = await Promise.all(
       files.map(async (entry) => {
         const filePath = path.join(ragDir, entry.name);
-        const content = await fs.readFile(filePath, "utf8");
+        const rawContent = await fs.readFile(filePath, "utf8");
+
+        // Ignore raw PDF binary streams
+        if (entry.name.endsWith(".pdf") || rawContent.startsWith("%PDF-")) {
+          // Extract plain readable text if possible, avoiding raw PDF object headers
+          const plainText = rawContent
+            .replace(/%PDF-[\s\S]*?stream/gi, "")
+            .replace(/<<[\s\S]*?>>/gi, "")
+            .replace(/endobj|endstream/gi, "")
+            .replace(/[^a-zA-Z0-9\s.,!?:;\-\/()'"]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+          return {
+            id: entry.name,
+            title: entry.name,
+            content: plainText.length > 30 ? plainText : "",
+          };
+        }
 
         return {
           id: entry.name,
           title: entry.name,
-          content,
+          content: rawContent,
         };
       }),
     );
+
+    return docs.filter((doc) => doc.content.length > 0);
   } catch {
     return [];
   }
