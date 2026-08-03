@@ -122,9 +122,9 @@ export const translations = {
       subtitle: "Ask me anything about Siham's skills, experience, or projects.",
       placeholder: "Ask a question about Siham's background...",
       send: "Send",
-      welcome: "Hi! I am Siham's AI Portfolio Assistant. Ask me about her tech stack, projects, or background!",
+      welcome: "Hi! I'm Siham's Assistant. I can tell you about her skills, experience, or projects. How can I help you today?",
       quickPrompts: [
-        "What are Siham's top skills?",
+        "What are her main skills?",
         "Tell me about her RAG AI project.",
         "Is Siham available for freelance work?",
       ],
