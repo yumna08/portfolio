@@ -263,9 +263,9 @@ function isSkillQuestion(question: string) {
 }
 
 const GEMINI_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-pro",
+  "gemini-1.5-flash",
   "gemini-2.0-flash",
+  "gemini-1.5-pro",
 ];
 
 async function callGemini(prompt: string): Promise<string | null> {
@@ -284,17 +284,15 @@ async function callGemini(prompt: string): Promise<string | null> {
         { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
       );
       if (!res.ok) {
-        const err = await res.json().catch(() => ({})) as { error?: { status?: string } };
-        // Don't retry other models on quota/auth errors
-        if (res.status === 429 || res.status === 401 || res.status === 403) {
-          console.error(`Gemini ${model} error ${res.status}:`, err);
-          return null;
-        }
-        continue; // model not found — try next
+        const err = await res.json().catch(() => ({})) as { error?: { message?: string; status?: string } };
+        console.warn(`Gemini ${model} call failed with status ${res.status}:`, err?.error?.message || err);
+        continue; // Try next available model
       }
       const data = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text ?? null;
-    } catch {
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) return text;
+    } catch (err) {
+      console.warn(`Fetch error for Gemini model ${model}:`, err);
       continue;
     }
   }
@@ -334,10 +332,41 @@ ANSWER:`;
     return { answer: geminiAnswer.trim(), sources: context };
   }
 
-  // 4. Fallback: compose answer directly from retrieved context
-  const fallback = context.map((c) => c.content).join(" ").slice(0, 400);
+  // 4. Fallback: compose intelligent answer directly from retrieved context chunks
+  if (isContactQuestion(question)) {
+    const contactChunk = context.find((c) => c.id === "contact") || context[0];
+    return {
+      answer: contactChunk
+        ? contactChunk.content
+        : "You can reach Siham Yimam via email at sihamyimam13@gmail.com or connect via LinkedIn and GitHub.",
+      sources: context,
+    };
+  }
+
+  if (isSkillQuestion(question)) {
+    const skillsChunk = context.find((c) => c.id === "skills") || context[0];
+    return {
+      answer: skillsChunk
+        ? skillsChunk.content
+        : "Siham specializes in Full-Stack Web Development, AI Agents, RAG Architectures, Next.js, React, TypeScript, Python, FastAPI, and PostgreSQL.",
+      sources: context,
+    };
+  }
+
+  if (isProjectQuestion(question)) {
+    const projectChunks = context.filter((c) => c.id.startsWith("project-"));
+    if (projectChunks.length > 0) {
+      const summary = projectChunks.map((p) => `• **${p.title}**: ${p.content}`).join("\n\n");
+      return { answer: summary, sources: context };
+    }
+  }
+
+  // General context fallback
+  const compiled = context.map((c) => c.content).join(" ");
   return {
-    answer: fallback || "I couldn't find information about that in the portfolio. Please contact Siham directly.",
+    answer: compiled.length > 0
+      ? compiled.slice(0, 500)
+      : "Siham Yimam is a Full-Stack Developer & AI Specialist building scalable web applications and AI RAG pipelines.",
     sources: context,
   };
 }
