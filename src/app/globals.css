@@ -499,6 +499,94 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   line-height: 1.55;
 }
 
+/* Scannable Tech Stack Pills */
+.ticket-hero__tech {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ticket-hero__tech-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ticket-carbon);
+  font-weight: 700;
+}
+
+.ticket-hero__tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ticket-hero__tech-pills span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  background: color-mix(in srgb, var(--ticket-bg) 75%, white);
+  border: 1px solid var(--ticket-line);
+  color: var(--ticket-ink);
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Scannable Top Projects Preview */
+.ticket-hero__featured {
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.85rem;
+  background: color-mix(in srgb, var(--ticket-bg) 65%, transparent);
+  border: 1px dashed var(--ticket-line);
+  border-radius: 2px;
+  max-width: 34rem;
+}
+
+.ticket-hero__featured-header {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ticket-carbon);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.ticket-hero__featured-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ticket-hero__featured-list button {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--ticket-ink);
+  font-family: var(--font-ticket-display), Courier, monospace;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--ticket-ink) 30%, transparent);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.ticket-hero__featured-list button:hover {
+  color: var(--ticket-stamp-red);
+  text-decoration-color: var(--ticket-stamp-red);
+}
+
+.ticket-hero__featured-sep {
+  color: var(--ticket-muted);
+  opacity: 0.5;
+  font-size: 0.75rem;
+}
+
 .ticket-hero__fields {
   display: grid;
   grid-template-columns: 1fr 1fr;

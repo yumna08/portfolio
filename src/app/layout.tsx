@@ -17,9 +17,23 @@ const specialElite = Special_Elite({
 });
 
 export const metadata: Metadata = {
-  title: "Siham Yimam | Full-Stack Developer",
+  metadataBase: new URL("https://www.siham.dev"),
+  title: "Siham Yimam | Software Engineer",
   description:
-    "Portfolio of Siham Yimam — full-stack developer building web apps with React, Next.js, and Node.js.",
+    "Portfolio of Siham Yimam — Software Engineer building web apps with React, Next.js, Node.js, and AI agents.",
+  keywords: ["Siham Yimam", "Siham", "Software Engineer", "Full-Stack Developer", "Portfolio"],
+  openGraph: {
+    title: "Siham Yimam | Software Engineer",
+    description: "Portfolio of Siham Yimam — Software Engineer building web apps with React, Next.js, Node.js, and AI agents.",
+    url: "https://www.siham.dev",
+    siteName: "Siham Yimam Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const themeInitScript = `

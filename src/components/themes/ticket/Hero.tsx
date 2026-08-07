@@ -77,6 +77,56 @@ export default function TicketHero({ profile }: TicketHeroProps) {
                 <h1 className="ticket-hero__name">{t("hero.name")}</h1>
                 <p className="ticket-hero__tagline">{t("hero.tagline")}</p>
 
+                {/* Above-the-fold Core Tech Stack */}
+                <div className="ticket-hero__tech font-mono">
+                  <span className="ticket-hero__tech-label font-mono">CORE TECH:</span>
+                  <div className="ticket-hero__tech-pills">
+                    <span>React & Next.js</span>
+                    <span>TypeScript</span>
+                    <span>Node.js</span>
+                    <span>Python & FastAPI</span>
+                    <span>RAG / AI Agents</span>
+                  </div>
+                </div>
+
+                {/* Above-the-fold Top Projects Spotlight */}
+                <div className="ticket-hero__featured font-mono">
+                  <div className="ticket-hero__featured-header">
+                    <span>✈ TOP PROJECTS:</span>
+                  </div>
+                  <div className="ticket-hero__featured-list font-sans">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollTo("projects");
+                      }}
+                    >
+                      1. Help Desk
+                    </button>
+                    <span className="ticket-hero__featured-sep">•</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollTo("projects");
+                      }}
+                    >
+                      2. AVA Luxury
+                    </button>
+                    <span className="ticket-hero__featured-sep">•</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        scrollTo("projects");
+                      }}
+                    >
+                      3. BMS Project
+                    </button>
+                  </div>
+                </div>
+
                 <div className="ticket-hero__fields font-mono">
                   <div>
                     <span>{t("ticket.from")}</span>

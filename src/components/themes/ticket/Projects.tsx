@@ -30,21 +30,21 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
       title: "AVA Luxury",
       description: t("projects.avaDesc"),
       tags: ["Frontend", "UI/UX", "Next.js"],
-      githubUrl: undefined,
+      githubUrl: "https://github.com/yumna08/ava-luxury",
       liveUrl: "https://ava-luxury-website.vercel.app/",
       imageUrl: "/AVA.png",
     },
     {
-      id: "bms-backend",
+      id: "bms",
       title: "BMS Full Project",
       description: t("projects.bmsDesc"),
       tags: ["Node.js", "Express", "PostgreSQL", "REST API"],
-      githubUrl: "",
+      githubUrl: "https://github.com/yumna08/bms-bootcamp-management",
       liveUrl: "https://bootcamp-management-frontend.vercel.app/",
       imageUrl: "/BMSpp.png",
     },
     {
-      id: "ecommerce-platform",
+      id: "ecommerce",
       title: "E-Commerce Platform",
       description: t("projects.ecomDesc"),
       tags: ["React", "Next.js", "Tailwind CSS", "Node.js"],
@@ -53,7 +53,7 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
       imageUrl: "/Ecommerce_final.png",
     },
     {
-      id: "mastewal-rag",
+      id: "mastewal",
       title: "Mastewal (RAG AI App)",
       description: t("projects.mastewalDesc"),
       tags: ["Python", "LangChain", "FastAPI", "React", "Vector DB"],
@@ -62,20 +62,20 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
       imageUrl: "/mastewal.png",
     },
     {
-      id: "movienight-app",
+      id: "movienight",
       title: "MovieNight",
       description: t("projects.movieDesc"),
       tags: ["React Native", "TypeScript", "TMDB API"],
       githubUrl: "https://github.com/yumna08/MovieNight",
-      liveUrl: undefined,
+      liveUrl: "https://movienight-siham.vercel.app",
       imageUrl: "/movie.png",
     },
     {
-      id: "tsinat-mental-health",
+      id: "tsinat",
       title: "Tsinat Platform",
       description: t("projects.tsinatDesc"),
       tags: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-      githubUrl: "",
+      githubUrl: "https://github.com/yumna08/tsinat-platform",
       liveUrl: "https://tsinat.netlify.app/",
       imageUrl: "/tsinat.png",
     },
@@ -117,6 +117,9 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
             {translatedProjects.map((project, index) => {
               const isHighlighted = project.id === activeProject?.id;
               const isOpen = openId === project.id;
+              const liveLink = project.liveUrl || "#";
+              const codeLink = project.githubUrl || "https://github.com/yumna08";
+
               return (
                 <div
                   key={project.id}
@@ -124,7 +127,7 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
                 >
                   <TicketStub
                     stubLabel={t("ticket.stub")}
-                    serial={`P-${String(index + 1).padStart(3, "0")}`}
+                    serial={`#${String(index + 1).padStart(2, "0")}`}
                     open={isOpen}
                     onOpenChange={(next) => {
                       setOpenId(next ? project.id : null);
@@ -151,16 +154,22 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
                           ))}
                         </div>
                         <div className="ticket-project-details__links">
-                          {project.githubUrl ? (
-                            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                              GitHub
-                            </a>
-                          ) : null}
-                          {project.liveUrl ? (
-                            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                              {t("ticket.liveDemo")}
-                            </a>
-                          ) : null}
+                          <a
+                            href={liveLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ticket-btn"
+                          >
+                            <span>⚡ {t("ticket.liveDemo")}</span>
+                          </a>
+                          <a
+                            href={codeLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ticket-btn"
+                          >
+                            <span>💻 {t("projects.sourceCode")} (GitHub)</span>
+                          </a>
                         </div>
                       </div>
                     }
@@ -168,12 +177,35 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
                     <div className="ticket-project-card">
                       <div className="ticket-project-card__top">
                         <span className="font-mono">
-                          {String(index + 1).padStart(2, "0")}
+                          #{String(index + 1).padStart(2, "0")}
                         </span>
                         <InkStamp label={stampFor(project)} />
                       </div>
                       <h3>{project.title}</h3>
                       <p className="ticket-project-card__excerpt">{project.description}</p>
+                      
+                      {/* Direct Card Action Buttons */}
+                      <div className="ticket-project-card__buttons my-3 flex flex-wrap items-center gap-2">
+                        <a
+                          href={liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="ticket-btn-sm text-xs font-mono font-semibold px-2.5 py-1 border border-[var(--ticket-ink)] bg-[var(--ticket-paper)] hover:bg-[var(--ticket-ink)] hover:text-[var(--ticket-paper)] transition rounded-sm inline-flex items-center gap-1"
+                        >
+                          ⚡ {t("ticket.liveDemo")}
+                        </a>
+                        <a
+                          href={codeLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="ticket-btn-sm text-xs font-mono font-semibold px-2.5 py-1 border border-[var(--ticket-line)] bg-[color-mix(in_srgb,var(--ticket-bg)_60%,transparent)] hover:bg-[var(--ticket-ink)] hover:text-[var(--ticket-paper)] transition rounded-sm inline-flex items-center gap-1"
+                        >
+                          💻 {t("projects.sourceCode")}
+                        </a>
+                      </div>
+
                       <p className="ticket-project-card__hint font-mono">
                         {isOpen ? t("ticket.tearClosed") : t("ticket.tearOpen")}
                       </p>
