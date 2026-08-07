@@ -214,37 +214,14 @@ export default function Projects({ profile }: ProjectsProps) {
                       ))}
                     </div>
 
-                    {/* Actions */}
-                    <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-4">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 text-center border border-white/25 bg-white/5 py-2 font-mono text-[11px] uppercase tracking-widest text-white transition hover:bg-white hover:text-black font-semibold"
-                        >
-                          {t("projects.liveDemo")} ↗
-                        </a>
-                      )}
-
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 text-center border border-white/20 bg-white/5 py-2 font-mono text-[11px] uppercase tracking-widest text-white/80 transition hover:bg-white hover:text-black"
-                        >
-                          {t("projects.sourceCode")}
-                        </a>
-                      )}
-
+                    {/* Action */}
+                    <div className="mt-6 border-t border-white/10 pt-4">
                       <button
                         type="button"
                         onClick={() => setSelectedIndex(index)}
-                        className="border border-white/20 px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest text-white/60 transition hover:bg-white/15 hover:text-white"
-                        title="View Full Case Study"
+                        className="w-full text-center border border-white/25 bg-white/5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-white transition hover:bg-white hover:text-black"
                       >
-                        ℹ
+                        {t("projects.viewProject")} →
                       </button>
                     </div>
                   </div>
