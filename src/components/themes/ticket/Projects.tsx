@@ -184,29 +184,7 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
                       <h3>{project.title}</h3>
                       <p className="ticket-project-card__excerpt">{project.description}</p>
                       
-                      {/* Direct Card Action Buttons */}
-                      <div className="ticket-project-card__buttons my-3 flex flex-wrap items-center gap-2">
-                        <a
-                          href={liveLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="ticket-btn-sm text-xs font-mono font-semibold px-2.5 py-1 border border-[var(--ticket-ink)] bg-[var(--ticket-paper)] hover:bg-[var(--ticket-ink)] hover:text-[var(--ticket-paper)] transition rounded-sm inline-flex items-center gap-1"
-                        >
-                          ⚡ {t("ticket.liveDemo")}
-                        </a>
-                        <a
-                          href={codeLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="ticket-btn-sm text-xs font-mono font-semibold px-2.5 py-1 border border-[var(--ticket-line)] bg-[color-mix(in_srgb,var(--ticket-bg)_60%,transparent)] hover:bg-[var(--ticket-ink)] hover:text-[var(--ticket-paper)] transition rounded-sm inline-flex items-center gap-1"
-                        >
-                          💻 {t("projects.sourceCode")}
-                        </a>
-                      </div>
-
-                      <p className="ticket-project-card__hint font-mono">
+                      <p className="ticket-project-card__hint font-mono mt-3">
                         {isOpen ? t("ticket.tearClosed") : t("ticket.tearOpen")}
                       </p>
                     </div>

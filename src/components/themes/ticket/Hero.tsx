@@ -63,6 +63,7 @@ export default function TicketHero({ profile }: TicketHeroProps) {
                   height={180}
                   className="ticket-hero__avatar"
                   priority
+                  unoptimized
                 />
                 <InkStamp label={t("ticket.open")} className="ticket-hero__stamp" />
               </motion.div>
@@ -89,43 +90,7 @@ export default function TicketHero({ profile }: TicketHeroProps) {
                   </div>
                 </div>
 
-                {/* Above-the-fold Top Projects Spotlight */}
-                <div className="ticket-hero__featured font-mono">
-                  <div className="ticket-hero__featured-header">
-                    <span>✈ TOP PROJECTS:</span>
-                  </div>
-                  <div className="ticket-hero__featured-list font-sans">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        scrollTo("projects");
-                      }}
-                    >
-                      1. Help Desk
-                    </button>
-                    <span className="ticket-hero__featured-sep">•</span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        scrollTo("projects");
-                      }}
-                    >
-                      2. AVA Luxury
-                    </button>
-                    <span className="ticket-hero__featured-sep">•</span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        scrollTo("projects");
-                      }}
-                    >
-                      3. BMS Project
-                    </button>
-                  </div>
-                </div>
+
 
                 <div className="ticket-hero__fields font-mono">
                   <div>
