@@ -1,22 +1,32 @@
 import { promises as fs } from "fs";
 import path from "path";
+import os from "os";
 import { contactMessageSchema, type ContactMessage, type ContactMessageInput } from "./message-schema";
 
-const storageDir = path.join(process.cwd(), "folio-data");
-const messagesFile = path.join(storageDir, "messages.json");
+const primaryStorageDir = path.join(process.cwd(), "folio-data");
+const primaryMessagesFile = path.join(primaryStorageDir, "messages.json");
+const fallbackMessagesFile = path.join(os.tmpdir(), "folio-messages.json");
 
-async function ensureStorage() {
-  await fs.mkdir(storageDir, { recursive: true });
+let memoryStore: ContactMessage[] = [];
+let initialized = false;
+
+async function getStorageFile(): Promise<string> {
+  try {
+    await fs.mkdir(primaryStorageDir, { recursive: true });
+    return primaryMessagesFile;
+  } catch {
+    return fallbackMessagesFile;
+  }
 }
 
 async function readAll(): Promise<ContactMessage[]> {
-  await ensureStorage();
+  const filePath = await getStorageFile();
 
   try {
-    const raw = await fs.readFile(messagesFile, "utf8");
+    const raw = await fs.readFile(filePath, "utf8");
     const parsed = JSON.parse(raw) as unknown;
-    if (!Array.isArray(parsed)) return [];
-    return parsed
+    if (!Array.isArray(parsed)) return memoryStore;
+    const loaded = parsed
       .map((item) => {
         try {
           return contactMessageSchema.parse(item);
@@ -25,14 +35,24 @@ async function readAll(): Promise<ContactMessage[]> {
         }
       })
       .filter((item): item is ContactMessage => item !== null);
+    
+    if (loaded.length > 0) {
+      memoryStore = loaded;
+    }
+    return memoryStore;
   } catch {
-    return [];
+    return memoryStore;
   }
 }
 
 async function writeAll(messages: ContactMessage[]) {
-  await ensureStorage();
-  await fs.writeFile(messagesFile, `${JSON.stringify(messages, null, 2)}\n`, "utf8");
+  memoryStore = messages;
+  try {
+    const filePath = await getStorageFile();
+    await fs.writeFile(filePath, `${JSON.stringify(messages, null, 2)}\n`, "utf8");
+  } catch (err) {
+    console.warn("Unable to persist messages to filesystem (serverless environment):", err);
+  }
 }
 
 export async function listMessages() {
