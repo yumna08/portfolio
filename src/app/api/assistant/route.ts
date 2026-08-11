@@ -3,7 +3,7 @@ import { answerWithPortfolioContext } from "@/lib/rag";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { question?: string };
+    const body = (await request.json()) as { question?: string; locale?: string };
     const question = body.question?.trim();
 
     if (!question) {
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await answerWithPortfolioContext(question);
+    const result = await answerWithPortfolioContext(question, body.locale);
 
     return NextResponse.json({
       answer: result.answer,
@@ -22,10 +22,12 @@ export async function POST(request: Request) {
         title: source.title,
       })),
     });
-  } catch {
+  } catch (err) {
+    console.error("Assistant API error:", err);
     return NextResponse.json(
       { error: "The assistant could not answer right now." },
       { status: 500 },
     );
   }
 }
+

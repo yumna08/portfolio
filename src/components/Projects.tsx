@@ -33,6 +33,8 @@ export default function Projects({ profile }: ProjectsProps) {
         return t("projects.movieDesc");
       case "mental-health":
         return t("projects.tsinatDesc");
+      case "koti":
+        return t("projects.kotiDesc");
       default:
         return fallback;
     }

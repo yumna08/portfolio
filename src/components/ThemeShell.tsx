@@ -7,6 +7,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 import ClassicPortfolio from "@/components/themes/classic";
 import TicketPortfolio from "@/components/themes/ticket";
 
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+
 type ThemeShellProps = {
   profile: PortfolioProfile;
 };
@@ -19,7 +21,10 @@ export default function ThemeShell({ profile }: ThemeShellProps) {
 
   return (
     <>
-      <ThemeToggle />
+      <div className="fixed top-3.5 right-4 z-[60] flex items-center gap-2">
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </div>
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTheme}

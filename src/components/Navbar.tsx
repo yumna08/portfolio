@@ -78,7 +78,7 @@ const Navbar = () => {
           : "bg-transparent"
       } py-4`}
     >
-      <div className="container mx-auto px-4 flex justify-between sm:justify-center items-center gap-4">
+      <div className="container mx-auto px-4 flex justify-start sm:justify-center items-center gap-4">
         <div className="flex gap-2 items-center">
           {LINKS.map((link) => (
             <Link
@@ -86,14 +86,11 @@ const Navbar = () => {
               href={link.href}
               aria-label={link.label}
               title={link.label}
-              className="grid h-10 w-10 place-items-center border border-white/10 text-white mix-blend-difference transition-all duration-300 hover:border-white/40 hover:bg-white hover:text-black focus-visible:border-white focus-visible:outline-none"
+              className="grid h-10 w-10 place-items-center rounded-md border border-white/20 bg-black/80 text-white backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white hover:text-black focus-visible:border-white focus-visible:outline-none shadow-md"
             >
               {link.icon}
             </Link>
           ))}
-        </div>
-        <div className="flex items-center">
-          <LanguageSwitcher />
         </div>
       </div>
     </nav>

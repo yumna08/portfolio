@@ -20,7 +20,7 @@ export default function TicketNavbar() {
         <a href="#home" className="ticket-nav__brand">
           SY · PASS
         </a>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 pr-36 md:pr-48">
           <ul className="ticket-nav__links">
             {LINKS.map((link) => (
               <li key={link.href}>
@@ -28,7 +28,6 @@ export default function TicketNavbar() {
               </li>
             ))}
           </ul>
-          <LanguageSwitcher />
         </div>
       </div>
     </nav>

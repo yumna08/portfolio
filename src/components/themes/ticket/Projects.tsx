@@ -79,6 +79,15 @@ export default function TicketProjects({ profile }: TicketProjectsProps) {
       liveUrl: "https://tsinat.netlify.app/",
       imageUrl: "/tsinat.png",
     },
+    {
+      id: "koti",
+      title: "KOTI Catering",
+      description: t("projects.kotiDesc"),
+      tags: ["Next.js", "PostgreSQL", "Tailwind CSS", "REST API"],
+      githubUrl: "https://github.com/yumna08/koti",
+      liveUrl: "https://koti-iota.vercel.app/",
+      imageUrl: "/koti.png",
+    },
   ], [t]);
 
   const [activeId, setActiveId] = useState<string | null>(translatedProjects[0]?.id ?? null);

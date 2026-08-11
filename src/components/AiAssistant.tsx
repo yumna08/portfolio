@@ -12,7 +12,7 @@ type Message = {
 };
 
 export default function AiAssistant() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { theme } = useTheme();
   const isTicket = theme === "ticket";
 
@@ -27,6 +27,15 @@ export default function AiAssistant() {
   const [loading, setLoading] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMessages((current) => {
+      if (current.length === 1 && current[0].role === "assistant") {
+        return [{ role: "assistant", content: t("aiAssistant.welcome") }];
+      }
+      return current;
+    });
+  }, [language, t]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -59,7 +68,7 @@ export default function AiAssistant() {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: cleanPrompt }),
+        body: JSON.stringify({ question: cleanPrompt, locale: language }),
       });
 
       const data = (await response.json()) as {
@@ -197,7 +206,13 @@ export default function AiAssistant() {
                           : "text-white/40"
                       }`}
                   >
-                    {message.role === "user" ? "You" : "Assistant"}
+                    {message.role === "user"
+                      ? language === "ar"
+                        ? "أنت"
+                        : "You"
+                      : language === "ar"
+                        ? "المساعد"
+                        : "Assistant"}
                   </p>
                   <div className="text-sm">
                     <ReactMarkdown
