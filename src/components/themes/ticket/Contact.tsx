@@ -31,7 +31,7 @@ export default function TicketContact({ profile }: TicketContactProps) {
       });
 
       if (!saveResponse.ok) {
-        const data = (await saveResponse.json()) as { error?: string };
+        const data = (await saveResponse.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error || t("contact.errorMsg"));
       }
 
@@ -40,8 +40,9 @@ export default function TicketContact({ profile }: TicketContactProps) {
       setEmail("");
       setMessage("");
       setTimeout(() => setSent(false), 5000);
-    } catch {
-      setError(t("contact.errorMsg"));
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : t("contact.errorMsg");
+      setError(msg);
     } finally {
       setLoading(false);
     }

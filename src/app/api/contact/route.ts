@@ -9,8 +9,8 @@ export async function POST(request: Request) {
     const parsed = contactMessageInputSchema.parse(body);
     const saved = await addMessage(parsed);
 
-    // Send email notification using Nodemailer
-    try {
+    // Send email notification asynchronously in background (non-blocking)
+    if (process.env.EMAIL_HOST && process.env.EMAIL_USER && process.env.EMAIL_PASS) {
       const transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST,
         port: Number(process.env.EMAIL_PORT) || 465,
@@ -21,14 +21,17 @@ export async function POST(request: Request) {
         },
       });
 
-      await transporter.sendMail({
-        from: `${parsed.name} <${process.env.EMAIL_USER}>`,
-        to: process.env.EMAIL_USER,
-        subject: "New Contact Message",
-        text: `Name: ${parsed.name}\nEmail: ${parsed.email}\nMessage:\n${parsed.message}`,
-      });
-    } catch (emailErr) {
-      console.error("Failed to send contact email:", emailErr);
+      transporter
+        .sendMail({
+          from: `Portfolio Contact <${process.env.EMAIL_USER}>`,
+          to: process.env.EMAIL_USER,
+          replyTo: parsed.email,
+          subject: `New Portfolio Message from ${parsed.name}`,
+          text: `Name: ${parsed.name}\nEmail: ${parsed.email}\n\nMessage:\n${parsed.message}`,
+        })
+        .catch((emailErr) => {
+          console.error("Failed to send contact email notification:", emailErr);
+        });
     }
 
     return NextResponse.json({ message: "Message received.", id: saved.id });
