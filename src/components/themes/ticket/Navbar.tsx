@@ -17,8 +17,9 @@ export default function TicketNavbar() {
   return (
     <nav className="ticket-nav" aria-label="Primary">
       <div className="ticket-nav__inner flex items-center justify-between">
-        <a href="#home" className="ticket-nav__brand">
-          SY · PASS
+        <a href="#home" className="ticket-nav__brand flex items-center gap-2">
+          <img src="/logo.png" alt="Siham Yimam Logo" className="h-7 w-7 rounded-full object-cover border border-[#c4a47c]/40" />
+          <span>SY · PASS</span>
         </a>
         <div className="flex items-center gap-4 pr-36 md:pr-48">
           <ul className="ticket-nav__links">
