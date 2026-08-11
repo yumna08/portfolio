@@ -26,7 +26,7 @@ export const portfolioSchema = z.object({
   location: z.string(),
   city: z.string(),
   email: z.string(),
-  phone: z.string(),
+  phone: z.string().optional(),
   tagline: z.string(),
   bio: z.string(),
   cvUrl: z.string(),

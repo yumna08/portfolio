@@ -7,7 +7,6 @@ She is passionate about turning manual, inefficient business processes into inte
 
 - **Location:** Addis Ababa, Ethiopia
 - **Email:** sihamyimam13@gmail.com
-- **Phone:** +251 91 946 4343
 - **GitHub:** https://github.com/yumna08
 - **LinkedIn:** https://www.linkedin.com/in/siham-yimam-191719366
 - **Telegram:** https://t.me/sihu53

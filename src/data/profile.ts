@@ -6,7 +6,6 @@ export const defaultProfile: PortfolioProfile = {
   location: "Ethiopia",
   city: "Addis Ababa, Ethiopia",
   email: "sihamyimam13@gmail.com",
-  phone: "+251 91 946 4343",
   tagline: "Manual work doesn't scale. I help businesses turn messy processes into AI agents, RAG systems, and full-stack applications that run themselves.",
   bio: "Full-Stack Developer & AI Specialist with hands-on experience building scalable, secure web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Delivered 5+ production-ready projects spanning marketplace platforms, management systems, and AI-powered applications. Built an AI assistant integrating the Gemini API with a custom RAG pipeline, cutting response retrieval time by 40%. First-place hackathon winner.",
   cvUrl: "/SIHAM_YIMAM_CV.pdf",

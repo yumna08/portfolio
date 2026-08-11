@@ -141,7 +141,7 @@ function buildChunks(profile: PortfolioProfile, extraDocuments: RagChunk[]) {
     {
       id: "contact",
       title: "Contact Information",
-      content: `Email: ${profile.email}. Phone: ${profile.phone}. Location: ${profile.city}. GitHub: ${profile.links.github}. LinkedIn: ${profile.links.linkedin}. Telegram: ${profile.links.telegram}. Available for freelance and full-time engineering roles.`,
+      content: `Email: ${profile.email}. Location: ${profile.city}. GitHub: ${profile.links.github}. LinkedIn: ${profile.links.linkedin}. Telegram: ${profile.links.telegram}. Available for freelance and full-time engineering roles.`,
     },
     {
       id: "skills",

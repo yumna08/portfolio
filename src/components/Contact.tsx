@@ -61,16 +61,20 @@ export default function Contact({ profile }: ContactProps) {
         </svg>
       ),
     },
-    {
-      label: "Phone",
-      value: profile.phone,
-      href: `tel:${profile.phone.replace(/\s/g, "")}`,
-      icon: (
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M22 16.92v2a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 3.2 2 2 0 0 1 4.11 1h2a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L7.48 8.48a16 16 0 0 0 8 8l.84-.84a2 2 0 0 1 2.11-.45c.91.31 1.85.53 2.81.66A2 2 0 0 1 22 16.92Z" />
-        </svg>
-      ),
-    },
+    ...(profile.phone
+      ? [
+          {
+            label: "Phone",
+            value: profile.phone,
+            href: `tel:${profile.phone.replace(/\s/g, "")}`,
+            icon: (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M22 16.92v2a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 3.2 2 2 0 0 1 4.11 1h2a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L7.48 8.48a16 16 0 0 0 8 8l.84-.84a2 2 0 0 1 2.11-.45c.91.31 1.85.53 2.81.66A2 2 0 0 1 22 16.92Z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
     {
       label: t("contact.locationLabel"),
       value: profile.city,

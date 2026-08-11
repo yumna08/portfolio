@@ -27,7 +27,6 @@ Yes! Siham is actively available for freelance contracts, custom AI/RAG automati
 
 ### Q: How can I get in touch with Siham?
 - **Email:** sihamyimam13@gmail.com
-- **Phone:** +251 91 946 4343
 - **LinkedIn:** https://www.linkedin.com/in/siham-yimam-191719366
 - **GitHub:** https://github.com/yumna08
 - **Telegram:** https://t.me/sihu53
