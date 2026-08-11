@@ -65,10 +65,10 @@ export default function TicketContact({ profile }: TicketContactProps) {
                 <span>{t("ticket.email")}</span>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </li>
-              {profile.phone ? (
+              {profile && profile.phone ? (
                 <li>
                   <span>{t("ticket.phone")}</span>
-                  <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+                  <a href={`tel:${(profile.phone || "").replace(/\s/g, "")}`}>{profile.phone}</a>
                 </li>
               ) : null}
               <li>
