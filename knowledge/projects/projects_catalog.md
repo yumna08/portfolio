@@ -2,27 +2,27 @@
 
 ### 1. Mastewal (RAG AI Search Engine)
 - **Category:** Artificial Intelligence / RAG Architecture
-- **Description:** An advanced Retrieval-Augmented Generation (RAG) AI application. Leverages LLM integration (Gemini & OpenAI), LangChain workflows, and vector document indexing to perform semantic context searches. Cut document retrieval time by 40%.
+- **Description:** An advanced Retrieval-Augmented Generation (RAG) AI application. Leverages LLM integration (Gemini & OpenAI), LangChain workflows, and vector document indexing to perform semantic context searches.
 - **Tech Stack:** Next.js, TypeScript, LangChain, Vector Embeddings, Gemini API, OpenAI API
 - **Live Demo:** https://mastewal-one.vercel.app/login
 - **GitHub:** https://github.com/yumna08/mastewal
 
 ### 2. Help Desk (IT Ticket Management Platform)
 - **Category:** Full-Stack Web Application / Enterprise Tool
-- **Description:** An IT support ticket and help desk platform featuring end-to-end ticket submission, status tracking, automated notification workflows, Role-Based Access Control (RBAC), and admin dashboards. Reduced resolution time by 35%.
+- **Description:** An IT support ticket and help desk platform featuring end-to-end ticket submission, status tracking, automated notification workflows, Role-Based Access Control (RBAC), and admin dashboards.
 - **Tech Stack:** Next.js, Node.js, Express, PostgreSQL, Tailwind CSS
 - **Live Demo:** https://help-desk-wheat-chi.vercel.app/login?from=%2F
 - **GitHub:** https://github.com/yumna08/helpDesk
 
 ### 3. AVA Luxury Brand Showcase
 - **Category:** Modern Frontend / High-End UI/UX
-- **Description:** An elegant luxury brand showcase web application built with modern Next.js architecture, responsive gallery layouts, silky smooth micro-animations, premium dark-mode aesthetics, and 98/100 Lighthouse performance score.
+- **Description:** An elegant luxury brand showcase web application built with modern Next.js architecture, responsive gallery layouts, silky smooth micro-animations, premium dark-mode aesthetics, and 95+ Lighthouse performance score.
 - **Tech Stack:** Next.js, React, Tailwind CSS, Framer Motion
 - **Live Demo:** https://ava-luxury-website.vercel.app/
 
 ### 4. Bootcamp Management System (BMS)
 - **Category:** Full-Stack System / Educational Tech
-- **Description:** A complete end-to-end Bootcamp Management System for educational institutions. Manages student enrollments, course module progression, instructor assignments, attendance logging, dynamic reporting, and REST API services (99.9% uptime).
+- **Description:** A complete end-to-end Bootcamp Management System for educational institutions. Manages 500+ students, 20+ instructors, and 50+ courses, improving attendance-tracking efficiency by 60% through close collaboration with end users on requirements.
 - **Tech Stack:** React, Node.js, Express, PostgreSQL, REST API
 - **Live Demo:** https://bootcamp-management-frontend.vercel.app/
 

@@ -15,7 +15,7 @@ She is passionate about turning manual, inefficient business processes into inte
 
 ## Key Achievements & Honors
 - **1st Place Winner, ASTU Tech Innovation Hackathon (2025):** Designed and developed an AI-powered emergency support and automated routing platform under high-pressure constraints.
-- **RAG & AI Performance:** Built a custom RAG search pipeline using Gemini API, LangChain, and vector embeddings, reducing document query retrieval latency by 40%.
+- **RAG & AI Architecture:** Built custom RAG search pipelines using Gemini API, LangChain, and vector embeddings for semantic document querying.
 - **5+ Production Applications Delivered:** Built and deployed scalable marketplace platforms, management systems, IT support desks, and AI applications.
 
 ---

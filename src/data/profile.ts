@@ -7,7 +7,7 @@ export const defaultProfile: PortfolioProfile = {
   city: "Addis Ababa, Ethiopia",
   email: "sihamyimam13@gmail.com",
   tagline: "Manual work doesn't scale. I help businesses turn messy processes into AI agents, RAG systems, and full-stack applications that run themselves.",
-  bio: "Full-Stack Developer & AI Specialist with hands-on experience building scalable, secure web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Delivered 5+ production-ready projects spanning marketplace platforms, management systems, and AI-powered applications. Built an AI assistant integrating the Gemini API with a custom RAG pipeline, cutting response retrieval time by 40%. First-place hackathon winner.",
+  bio: "Full-Stack Developer & AI Specialist with hands-on experience building scalable, secure web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Delivered 5+ production-ready projects spanning marketplace platforms, management systems, and AI-powered applications. Built an AI assistant integrating the Gemini API with a custom RAG pipeline for semantic document search. First-place hackathon winner.",
   cvUrl: "/SIHAM_YIMAM_CV.pdf",
   education: {
     title: "B.Sc. in Software Engineering",
@@ -151,8 +151,8 @@ export const defaultProfile: PortfolioProfile = {
       company: "Freelance / Self-Employed",
       type: "Freelance",
       period: "2025 – Present",
-      location: "Ethiopia · Remote",
-      description: "Architecting custom AI agents, RAG document search engines, workflow automations (n8n/Python), and full-stack web applications for international clients.",
+      location: "Addis Ababa, Ethiopia · Remote",
+      description: "Architecting custom AI agents, RAG document search engines, workflow automations (n8n/Python), and full-stack web applications.",
     },
   ],
 };

@@ -11,7 +11,7 @@ Yes! Siham won **1st Place** at the ASTU Tech Innovation Hackathon in 2025 by de
 
 ### Q: What software projects has Siham developed?
 Her top projects include:
-1. **Mastewal (RAG):** AI document search engine with vector embeddings (cut retrieval time by 40%).
+1. **Mastewal (RAG):** AI document search engine with vector embeddings, LangChain, and Next.js.
 2. **Help Desk:** Full-stack IT ticket management system with RBAC admin dashboards.
 3. **AVA Luxury:** High-end luxury brand showcase web application (98/100 Lighthouse score).
 4. **BMS (Bootcamp Management System):** Complete student and course management platform.

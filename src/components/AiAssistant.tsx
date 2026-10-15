@@ -62,13 +62,24 @@ export default function AiAssistant() {
 
     setQuestion("");
     setLoading(true);
+
+    // Exclude only the initial welcome message (index 0 assistant message)
+    // to preserve all actual conversation turns in exact chronological order.
+    const history = messages
+      .filter((m, idx) => !(idx === 0 && m.role === "assistant"))
+      .map((m) => ({ role: m.role, content: m.content }));
+
     setMessages((current) => [...current, { role: "user", content: cleanPrompt }]);
 
     try {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: cleanPrompt, locale: language }),
+        body: JSON.stringify({
+          question: cleanPrompt,
+          locale: language,
+          history,
+        }),
       });
 
       const data = (await response.json()) as {
@@ -214,7 +225,7 @@ export default function AiAssistant() {
                         ? "المساعد"
                         : "Assistant"}
                   </p>
-                  <div className="text-sm">
+                  <div className="text-sm break-words overflow-x-auto">
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={{
@@ -223,7 +234,7 @@ export default function AiAssistant() {
                             {...props}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="underline underline-offset-2 hover:opacity-80 transition-opacity"
+                            className="underline underline-offset-2 hover:opacity-80 transition-opacity break-all"
                           />
                         ),
                         p: ({ node, ...props }) => (
@@ -237,6 +248,14 @@ export default function AiAssistant() {
                         ),
                         li: ({ node, ...props }) => (
                           <li className="mb-1" {...props} />
+                        ),
+                        code: ({ node, className, children, ...props }) => (
+                          <code
+                            className={`${className || ""} font-mono text-xs px-1.5 py-0.5 rounded bg-black/15 dark:bg-white/10 break-all`}
+                            {...props}
+                          >
+                            {children}
+                          </code>
                         ),
                       }}
                     >
