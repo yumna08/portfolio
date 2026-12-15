@@ -1,0 +1,1107 @@
+{
+  "version": 4,
+  "updatedAt": "2026-12-15T21:05:08.445Z",
+  "publishedAt": "2026-12-15T21:05:08.441Z",
+  "draft": {
+    "name": "Siham Yimam",
+    "role": "Software Developer | AI Specialist",
+    "location": "Ethiopia",
+    "city": "Addis Ababa, Ethiopia",
+    "email": "sihamyimam13@gmail.com",
+    "tagline": "Manual work doesn't scale. I help businesses turn messy processes into AI agents, RAG systems, and full-stack applications that run themselves.",
+    "bio": "Full-Stack Developer & AI Specialist with hands-on experience building scalable, secure web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Delivered 5+ production-ready projects spanning marketplace platforms, management systems, and AI-powered applications. Built an AI assistant integrating the Gemini API with a custom RAG pipeline for semantic document search. First-place hackathon winner.",
+    "cvUrl": "/SIHAM_YIMAM_CV.pdf",
+    "education": {
+      "title": "B.Sc. in Software Engineering",
+      "school": "Adama Science and Technology University (ASTU)",
+      "period": "2024 – 2028"
+    },
+    "approach": "AI Agents / RAG Systems / Full-Stack Automation",
+    "links": {
+      "github": "https://github.com/yumna08",
+      "linkedin": "https://www.linkedin.com/in/siham-yimam-191719366",
+      "telegram": "https://t.me/sihu53"
+    },
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "C++",
+      "Tailwind CSS",
+      "PHP",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "React.js",
+      "Next.js",
+      "Git",
+      "Docker",
+      "Gemini API",
+      "OpenAI",
+      "LangChain",
+      "LangGraph",
+      "Vector Embeddings",
+      "RAG Architecture",
+      "n8n",
+      "Semantic Search",
+      "RESTful API Design"
+    ],
+    "projects": [
+      {
+        "id": "senaor",
+        "title": "Senaor General Construction",
+        "description": "Official corporate web platform for Senaor Building Construction One Member PLC, a Grade-1 (BC) building contractor in Addis Ababa. Features project showcase galleries, structural engineering services, machinery fleet overview, bilingual support, careers, and project estimate requests.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "Corporate",
+          "TypeScript"
+        ],
+        "color": "#1e40af",
+        "liveUrl": "https://senaorgeneralconstruction.com/",
+        "githubUrl": "",
+        "imageUrl": "/senaor.png",
+        "category": "Full-Stack",
+        "featured": true,
+        "status": "published",
+        "visible": true,
+        "order": 0
+      },
+      {
+        "id": "bahja",
+        "title": "Bahja Employment Agency",
+        "description": "Bilingual overseas employment and travel agency platform for Bahja, connecting qualified talent with licensed international placements across Saudi Arabia, UAE, Qatar, Kuwait, and Jordan. Features job sector listings, travel roadmap, media gallery, Amharic/English switching, and placement applications.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "Bilingual",
+          "Web App"
+        ],
+        "color": "#d97706",
+        "liveUrl": "https://bahja-beryl.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/Bahja",
+        "imageUrl": "/bahja.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "quoteify",
+        "title": "Quoteify",
+        "description": "An AI-powered platform that automates contractor quotations by turning voice notes, photos, and text into professionally priced quotes, ready for PDF generation, email delivery, and customer approval.",
+        "tags": [
+          "AI & RAG",
+          "Automation",
+          "PDF Generation",
+          "Full-Stack"
+        ],
+        "color": "#0f766e",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/yumna08/Quoteify",
+        "imageUrl": "",
+        "category": "AI & Automation",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "cafe",
+        "title": "Addis Brew Cafe",
+        "description": "Direct-ordering web application for Addis Brew, an authentic Ethiopian café and restobar in Addis Ababa. Features categorized menus, gift cards, direct order & cart management, order tracking, Lite Mode, and WhatsApp integration with no third-party markups.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "Direct Ordering",
+          "E-Commerce"
+        ],
+        "color": "#ca8a04",
+        "liveUrl": "https://cafe-iota-weld.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/Cafe",
+        "imageUrl": "/cafe.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "helpdesk",
+        "title": "Help Desk",
+        "description": "A full-stack IT support ticket and help desk management platform. Features end-to-end ticket submission, status tracking, automated notification workflows, role-based access control (RBAC), and administrative management dashboards for resolving customer inquiries efficiently.",
+        "tags": [
+          "Full-Stack",
+          "Support",
+          "Next.js"
+        ],
+        "color": "#3b82f6",
+        "liveUrl": "https://help-desk-wheat-chi.vercel.app/login?from=%2F",
+        "githubUrl": "https://github.com/yumna08/helpDesk",
+        "imageUrl": "/helpdesk.png",
+        "featured": false,
+        "category": "Full-Stack",
+        "status": "published",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "ava",
+        "title": "AVA Luxury",
+        "description": "An elegant, high-end luxury brand showcase web application. Built with modern Next.js architecture, responsive gallery layouts, silky smooth micro-animations, premium dark-mode aesthetics, and interactive product highlights for high-conversion user engagement.",
+        "tags": [
+          "Frontend",
+          "UI/UX",
+          "Next.js"
+        ],
+        "color": "#e11d48",
+        "liveUrl": "https://ava-luxury-website.vercel.app/",
+        "githubUrl": "",
+        "imageUrl": "/AVA.png",
+        "category": "Frontend",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 5
+      },
+      {
+        "id": "bms",
+        "title": "BMS Full Project",
+        "description": "A complete end-to-end Bootcamp Management System for educational institutions. Manages student enrollments, course module progression, instructor assignments, attendance logging, dynamic reporting, and robust REST API services.",
+        "tags": [
+          "Full-Stack",
+          "Node.js",
+          "Express",
+          "React"
+        ],
+        "color": "#10b981",
+        "liveUrl": "https://bootcamp-management-frontend.vercel.app/",
+        "githubUrl": "",
+        "imageUrl": "/BMSpp.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 6
+      },
+      {
+        "id": "ecommerce",
+        "title": "E-Commerce Platform",
+        "description": "A feature-rich full-stack e-commerce store with real-time product filtering, interactive shopping cart, secure user authentication, checkout workflows, order tracking, and responsive design optimized across mobile and desktop devices.",
+        "tags": [
+          "Full-Stack",
+          "E-Commerce",
+          "Next.js"
+        ],
+        "color": "#6366f1",
+        "liveUrl": "https://ecommerce-9nadv2qeo-siham-s-projects-145c507d.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/Ecommercethis",
+        "imageUrl": "/Ecommerce_final.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 7
+      },
+      {
+        "id": "mastewal",
+        "title": "Mastewal (RAG)",
+        "description": "An advanced Retrieval-Augmented Generation (RAG) AI application. Leverages LLM integration, LangChain workflows, and vector document indexing to perform semantic context search and deliver accurate, context-aware answers to user queries.",
+        "tags": [
+          "AI",
+          "RAG",
+          "Next.js"
+        ],
+        "color": "#06b6d4",
+        "liveUrl": "https://mastewal-one.vercel.app/login",
+        "githubUrl": "https://github.com/yumna08/mastewal",
+        "imageUrl": "/mastewal.png",
+        "category": "AI",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 8
+      },
+      {
+        "id": "movienight",
+        "title": "MovieNight",
+        "description": "A modern movie exploration and discovery application powered by the TMDB API. Includes real-time movie search, trending film carousels, genre categorizations, detailed cast & review summaries, and custom watchlists.",
+        "tags": [
+          "React",
+          "API",
+          "Frontend"
+        ],
+        "color": "#f59e0b",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/yumna08/MovieNight",
+        "imageUrl": "/movie.png",
+        "category": "React",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 9
+      },
+      {
+        "id": "mental-health",
+        "title": "Tsinat (Mental Health)",
+        "description": "A compassionate mental health and emotional well-being awareness platform. Provides accessible self-care guidance, crisis support contact directories, wellness resources, and community encouragement within a calming, accessible design.",
+        "tags": [
+          "Frontend",
+          "UI/UX",
+          "Social Good"
+        ],
+        "color": "#8b5cf6",
+        "liveUrl": "https://tsinat.netlify.app/",
+        "githubUrl": "",
+        "imageUrl": "/tsinat.png",
+        "category": "Frontend",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 10
+      },
+      {
+        "id": "koti",
+        "title": "KOTI Catering",
+        "description": "A full-stack booking and catering management system streamlining event inquiries, custom menu selections, reservation scheduling, order tracking, and administrative management dashboards.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "PostgreSQL",
+          "Tailwind CSS"
+        ],
+        "color": "#d97706",
+        "liveUrl": "https://koti-iota.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/koti",
+        "imageUrl": "/koti.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 11
+      }
+    ],
+    "experience": [
+      {
+        "role": "Software Development Intern",
+        "company": "Information Network Security Administration (INSA)",
+        "type": "Internship",
+        "period": "2026 – Present",
+        "location": "Addis Ababa, Ethiopia",
+        "description": "Collaborated with a 5-developer team to build scalable web applications and deliver secure software features on tight sprint cycles. Participated in Agile code reviews, reducing rework by 20% through early feedback.",
+        "id": "exp-information-network-security-administration-insa-software-de",
+        "startDate": "2026",
+        "endDate": "Present",
+        "current": true,
+        "responsibilities": [],
+        "status": "published",
+        "visible": true,
+        "order": 0
+      },
+      {
+        "role": "Backend Developer",
+        "company": "Tracker",
+        "type": "Backend",
+        "period": "2025 – Present",
+        "location": "Addis Ababa, Ethiopia",
+        "description": "Implemented a JWT-based authentication & authorization system securing 100+ users. Designed 10+ RESTful APIs with role-based access control (RBAC) and optimized database queries, improving endpoint response times by 30%.",
+        "id": "exp-tracker-backend-developer",
+        "startDate": "2025",
+        "endDate": "Present",
+        "current": true,
+        "responsibilities": [],
+        "status": "published",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "role": "AI & Full-Stack Solutions Developer",
+        "company": "Freelance / Self-Employed",
+        "type": "Freelance",
+        "period": "2025 – Present",
+        "location": "Addis Ababa, Ethiopia · Remote",
+        "description": "Architecting custom AI agents, RAG document search engines, workflow automations (n8n/Python), and full-stack web applications.",
+        "id": "exp-freelance-self-employed-ai-full-stack-solutions-developer",
+        "startDate": "2025",
+        "endDate": "Present",
+        "current": true,
+        "responsibilities": [],
+        "status": "published",
+        "visible": true,
+        "order": 2
+      }
+    ],
+    "avatarUrl": "/bestcarton.png",
+    "availability": "Available for projects & full-time roles",
+    "educationItems": [
+      {
+        "id": "edu-primary",
+        "institution": "Adama Science and Technology University (ASTU)",
+        "degree": "B.Sc. in Software Engineering",
+        "fieldOfStudy": "",
+        "startDate": "2024",
+        "endDate": "2028",
+        "description": "",
+        "visible": true,
+        "order": 0
+      }
+    ],
+    "skillItems": [
+      {
+        "id": "skill-javascript-0",
+        "name": "JavaScript",
+        "category": "Languages",
+        "order": 0,
+        "visible": true
+      },
+      {
+        "id": "skill-typescript-1",
+        "name": "TypeScript",
+        "category": "Languages",
+        "order": 1,
+        "visible": true
+      },
+      {
+        "id": "skill-python-2",
+        "name": "Python",
+        "category": "Languages",
+        "order": 2,
+        "visible": true
+      },
+      {
+        "id": "skill-c-3",
+        "name": "C++",
+        "category": "Languages",
+        "order": 3,
+        "visible": true
+      },
+      {
+        "id": "skill-tailwind-css-4",
+        "name": "Tailwind CSS",
+        "category": "Languages",
+        "order": 4,
+        "visible": true
+      },
+      {
+        "id": "skill-php-5",
+        "name": "PHP",
+        "category": "Languages",
+        "order": 5,
+        "visible": true
+      },
+      {
+        "id": "skill-mongodb-6",
+        "name": "MongoDB",
+        "category": "Languages",
+        "order": 6,
+        "visible": true
+      },
+      {
+        "id": "skill-postgresql-7",
+        "name": "PostgreSQL",
+        "category": "Languages",
+        "order": 7,
+        "visible": true
+      },
+      {
+        "id": "skill-mysql-8",
+        "name": "MySQL",
+        "category": "Languages",
+        "order": 8,
+        "visible": true
+      },
+      {
+        "id": "skill-node-js-9",
+        "name": "Node.js",
+        "category": "Backend",
+        "order": 9,
+        "visible": true
+      },
+      {
+        "id": "skill-express-js-10",
+        "name": "Express.js",
+        "category": "Backend",
+        "order": 10,
+        "visible": true
+      },
+      {
+        "id": "skill-fastapi-11",
+        "name": "FastAPI",
+        "category": "Backend",
+        "order": 11,
+        "visible": true
+      },
+      {
+        "id": "skill-react-js-12",
+        "name": "React.js",
+        "category": "Frontend",
+        "order": 12,
+        "visible": true
+      },
+      {
+        "id": "skill-next-js-13",
+        "name": "Next.js",
+        "category": "Frontend",
+        "order": 13,
+        "visible": true
+      },
+      {
+        "id": "skill-git-14",
+        "name": "Git",
+        "category": "Tools & DevOps",
+        "order": 14,
+        "visible": true
+      },
+      {
+        "id": "skill-docker-15",
+        "name": "Docker",
+        "category": "Tools & DevOps",
+        "order": 15,
+        "visible": true
+      },
+      {
+        "id": "skill-gemini-api-16",
+        "name": "Gemini API",
+        "category": "Other",
+        "order": 16,
+        "visible": true
+      },
+      {
+        "id": "skill-openai-17",
+        "name": "OpenAI",
+        "category": "Other",
+        "order": 17,
+        "visible": true
+      },
+      {
+        "id": "skill-langchain-18",
+        "name": "LangChain",
+        "category": "Other",
+        "order": 18,
+        "visible": true
+      },
+      {
+        "id": "skill-langgraph-19",
+        "name": "LangGraph",
+        "category": "Other",
+        "order": 19,
+        "visible": true
+      },
+      {
+        "id": "skill-vector-embeddings-20",
+        "name": "Vector Embeddings",
+        "category": "Other",
+        "order": 20,
+        "visible": true
+      },
+      {
+        "id": "skill-rag-architecture-21",
+        "name": "RAG Architecture",
+        "category": "Other",
+        "order": 21,
+        "visible": true
+      },
+      {
+        "id": "skill-n8n-22",
+        "name": "n8n",
+        "category": "Other",
+        "order": 22,
+        "visible": true
+      },
+      {
+        "id": "skill-semantic-search-23",
+        "name": "Semantic Search",
+        "category": "Other",
+        "order": 23,
+        "visible": true
+      },
+      {
+        "id": "skill-restful-api-design-24",
+        "name": "RESTful API Design",
+        "category": "Other",
+        "order": 24,
+        "visible": true
+      }
+    ],
+    "certifications": [],
+    "achievements": [
+      {
+        "id": "astu-hackathon-2025",
+        "title": "1st Place Winner — ASTU Tech Innovation Hackathon",
+        "issuer": "Adama Science and Technology University (ASTU)",
+        "date": "2025",
+        "description": "Designed and built an AI-powered emergency support and automated routing platform.",
+        "url": "",
+        "status": "published",
+        "visible": true,
+        "order": 0
+      }
+    ],
+    "siteSettings": {
+      "seoTitle": "Siham Yimam | Software Developer & AI Specialist",
+      "seoDescription": "Portfolio of Siham Yimam — Software Developer & AI Specialist building web apps with React, Next.js, Node.js, and AI agents.",
+      "ogImageUrl": "/og-image.png",
+      "defaultTheme": "ticket",
+      "showAssistant": true
+    }
+  },
+  "published": {
+    "name": "Siham Yimam",
+    "role": "Software Developer | AI Specialist",
+    "location": "Ethiopia",
+    "city": "Addis Ababa, Ethiopia",
+    "email": "sihamyimam13@gmail.com",
+    "tagline": "Manual work doesn't scale. I help businesses turn messy processes into AI agents, RAG systems, and full-stack applications that run themselves.",
+    "bio": "Full-Stack Developer & AI Specialist with hands-on experience building scalable, secure web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Delivered 5+ production-ready projects spanning marketplace platforms, management systems, and AI-powered applications. Built an AI assistant integrating the Gemini API with a custom RAG pipeline for semantic document search. First-place hackathon winner.",
+    "cvUrl": "/SIHAM_YIMAM_CV.pdf",
+    "education": {
+      "title": "B.Sc. in Software Engineering",
+      "school": "Adama Science and Technology University (ASTU)",
+      "period": "2024 – 2028"
+    },
+    "approach": "AI Agents / RAG Systems / Full-Stack Automation",
+    "links": {
+      "github": "https://github.com/yumna08",
+      "linkedin": "https://www.linkedin.com/in/siham-yimam-191719366",
+      "telegram": "https://t.me/sihu53"
+    },
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "C++",
+      "Tailwind CSS",
+      "PHP",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "React.js",
+      "Next.js",
+      "Git",
+      "Docker",
+      "Gemini API",
+      "OpenAI",
+      "LangChain",
+      "LangGraph",
+      "Vector Embeddings",
+      "RAG Architecture",
+      "n8n",
+      "Semantic Search",
+      "RESTful API Design"
+    ],
+    "projects": [
+      {
+        "id": "senaor",
+        "title": "Senaor General Construction",
+        "description": "Official corporate web platform for Senaor Building Construction One Member PLC, a Grade-1 (BC) building contractor in Addis Ababa. Features project showcase galleries, structural engineering services, machinery fleet overview, bilingual support, careers, and project estimate requests.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "Corporate",
+          "TypeScript"
+        ],
+        "color": "#1e40af",
+        "liveUrl": "https://senaorgeneralconstruction.com/",
+        "githubUrl": "",
+        "imageUrl": "/senaor.png",
+        "category": "Full-Stack",
+        "featured": true,
+        "status": "published",
+        "visible": true,
+        "order": 0
+      },
+      {
+        "id": "bahja",
+        "title": "Bahja Employment Agency",
+        "description": "Bilingual overseas employment and travel agency platform for Bahja, connecting qualified talent with licensed international placements across Saudi Arabia, UAE, Qatar, Kuwait, and Jordan. Features job sector listings, travel roadmap, media gallery, Amharic/English switching, and placement applications.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "Bilingual",
+          "Web App"
+        ],
+        "color": "#d97706",
+        "liveUrl": "https://bahja-beryl.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/Bahja",
+        "imageUrl": "/bahja.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "quoteify",
+        "title": "Quoteify",
+        "description": "An AI-powered platform that automates contractor quotations by turning voice notes, photos, and text into professionally priced quotes, ready for PDF generation, email delivery, and customer approval.",
+        "tags": [
+          "AI & RAG",
+          "Automation",
+          "PDF Generation",
+          "Full-Stack"
+        ],
+        "color": "#0f766e",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/yumna08/Quoteify",
+        "imageUrl": "",
+        "category": "AI & Automation",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "cafe",
+        "title": "Addis Brew Cafe",
+        "description": "Direct-ordering web application for Addis Brew, an authentic Ethiopian café and restobar in Addis Ababa. Features categorized menus, gift cards, direct order & cart management, order tracking, Lite Mode, and WhatsApp integration with no third-party markups.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "Direct Ordering",
+          "E-Commerce"
+        ],
+        "color": "#ca8a04",
+        "liveUrl": "https://cafe-iota-weld.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/Cafe",
+        "imageUrl": "/cafe.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "helpdesk",
+        "title": "Help Desk",
+        "description": "A full-stack IT support ticket and help desk management platform. Features end-to-end ticket submission, status tracking, automated notification workflows, role-based access control (RBAC), and administrative management dashboards for resolving customer inquiries efficiently.",
+        "tags": [
+          "Full-Stack",
+          "Support",
+          "Next.js"
+        ],
+        "color": "#3b82f6",
+        "liveUrl": "https://help-desk-wheat-chi.vercel.app/login?from=%2F",
+        "githubUrl": "https://github.com/yumna08/helpDesk",
+        "imageUrl": "/helpdesk.png",
+        "featured": false,
+        "category": "Full-Stack",
+        "status": "published",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "ava",
+        "title": "AVA Luxury",
+        "description": "An elegant, high-end luxury brand showcase web application. Built with modern Next.js architecture, responsive gallery layouts, silky smooth micro-animations, premium dark-mode aesthetics, and interactive product highlights for high-conversion user engagement.",
+        "tags": [
+          "Frontend",
+          "UI/UX",
+          "Next.js"
+        ],
+        "color": "#e11d48",
+        "liveUrl": "https://ava-luxury-website.vercel.app/",
+        "githubUrl": "",
+        "imageUrl": "/AVA.png",
+        "category": "Frontend",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 5
+      },
+      {
+        "id": "bms",
+        "title": "BMS Full Project",
+        "description": "A complete end-to-end Bootcamp Management System for educational institutions. Manages student enrollments, course module progression, instructor assignments, attendance logging, dynamic reporting, and robust REST API services.",
+        "tags": [
+          "Full-Stack",
+          "Node.js",
+          "Express",
+          "React"
+        ],
+        "color": "#10b981",
+        "liveUrl": "https://bootcamp-management-frontend.vercel.app/",
+        "githubUrl": "",
+        "imageUrl": "/BMSpp.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 6
+      },
+      {
+        "id": "ecommerce",
+        "title": "E-Commerce Platform",
+        "description": "A feature-rich full-stack e-commerce store with real-time product filtering, interactive shopping cart, secure user authentication, checkout workflows, order tracking, and responsive design optimized across mobile and desktop devices.",
+        "tags": [
+          "Full-Stack",
+          "E-Commerce",
+          "Next.js"
+        ],
+        "color": "#6366f1",
+        "liveUrl": "https://ecommerce-9nadv2qeo-siham-s-projects-145c507d.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/Ecommercethis",
+        "imageUrl": "/Ecommerce_final.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 7
+      },
+      {
+        "id": "mastewal",
+        "title": "Mastewal (RAG)",
+        "description": "An advanced Retrieval-Augmented Generation (RAG) AI application. Leverages LLM integration, LangChain workflows, and vector document indexing to perform semantic context search and deliver accurate, context-aware answers to user queries.",
+        "tags": [
+          "AI",
+          "RAG",
+          "Next.js"
+        ],
+        "color": "#06b6d4",
+        "liveUrl": "https://mastewal-one.vercel.app/login",
+        "githubUrl": "https://github.com/yumna08/mastewal",
+        "imageUrl": "/mastewal.png",
+        "category": "AI",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 8
+      },
+      {
+        "id": "movienight",
+        "title": "MovieNight",
+        "description": "A modern movie exploration and discovery application powered by the TMDB API. Includes real-time movie search, trending film carousels, genre categorizations, detailed cast & review summaries, and custom watchlists.",
+        "tags": [
+          "React",
+          "API",
+          "Frontend"
+        ],
+        "color": "#f59e0b",
+        "liveUrl": "",
+        "githubUrl": "https://github.com/yumna08/MovieNight",
+        "imageUrl": "/movie.png",
+        "category": "React",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 9
+      },
+      {
+        "id": "mental-health",
+        "title": "Tsinat (Mental Health)",
+        "description": "A compassionate mental health and emotional well-being awareness platform. Provides accessible self-care guidance, crisis support contact directories, wellness resources, and community encouragement within a calming, accessible design.",
+        "tags": [
+          "Frontend",
+          "UI/UX",
+          "Social Good"
+        ],
+        "color": "#8b5cf6",
+        "liveUrl": "https://tsinat.netlify.app/",
+        "githubUrl": "",
+        "imageUrl": "/tsinat.png",
+        "category": "Frontend",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 10
+      },
+      {
+        "id": "koti",
+        "title": "KOTI Catering",
+        "description": "A full-stack booking and catering management system streamlining event inquiries, custom menu selections, reservation scheduling, order tracking, and administrative management dashboards.",
+        "tags": [
+          "Full-Stack",
+          "Next.js",
+          "PostgreSQL",
+          "Tailwind CSS"
+        ],
+        "color": "#d97706",
+        "liveUrl": "https://koti-iota.vercel.app/",
+        "githubUrl": "https://github.com/yumna08/koti",
+        "imageUrl": "/koti.png",
+        "category": "Full-Stack",
+        "featured": false,
+        "status": "published",
+        "visible": true,
+        "order": 11
+      }
+    ],
+    "experience": [
+      {
+        "role": "Software Development Intern",
+        "company": "Information Network Security Administration (INSA)",
+        "type": "Internship",
+        "period": "2026 – Present",
+        "location": "Addis Ababa, Ethiopia",
+        "description": "Collaborated with a 5-developer team to build scalable web applications and deliver secure software features on tight sprint cycles. Participated in Agile code reviews, reducing rework by 20% through early feedback.",
+        "id": "exp-information-network-security-administration-insa-software-de",
+        "startDate": "2026",
+        "endDate": "Present",
+        "current": true,
+        "responsibilities": [],
+        "status": "published",
+        "visible": true,
+        "order": 0
+      },
+      {
+        "role": "Backend Developer",
+        "company": "Tracker",
+        "type": "Backend",
+        "period": "2025 – Present",
+        "location": "Addis Ababa, Ethiopia",
+        "description": "Implemented a JWT-based authentication & authorization system securing 100+ users. Designed 10+ RESTful APIs with role-based access control (RBAC) and optimized database queries, improving endpoint response times by 30%.",
+        "id": "exp-tracker-backend-developer",
+        "startDate": "2025",
+        "endDate": "Present",
+        "current": true,
+        "responsibilities": [],
+        "status": "published",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "role": "AI & Full-Stack Solutions Developer",
+        "company": "Freelance / Self-Employed",
+        "type": "Freelance",
+        "period": "2025 – Present",
+        "location": "Addis Ababa, Ethiopia · Remote",
+        "description": "Architecting custom AI agents, RAG document search engines, workflow automations (n8n/Python), and full-stack web applications.",
+        "id": "exp-freelance-self-employed-ai-full-stack-solutions-developer",
+        "startDate": "2025",
+        "endDate": "Present",
+        "current": true,
+        "responsibilities": [],
+        "status": "published",
+        "visible": true,
+        "order": 2
+      }
+    ],
+    "avatarUrl": "/bestcarton.png",
+    "availability": "Available for projects & full-time roles",
+    "educationItems": [
+      {
+        "id": "edu-primary",
+        "institution": "Adama Science and Technology University (ASTU)",
+        "degree": "B.Sc. in Software Engineering",
+        "fieldOfStudy": "",
+        "startDate": "2024",
+        "endDate": "2028",
+        "description": "",
+        "visible": true,
+        "order": 0
+      }
+    ],
+    "skillItems": [
+      {
+        "id": "skill-javascript-0",
+        "name": "JavaScript",
+        "category": "Languages",
+        "order": 0,
+        "visible": true
+      },
+      {
+        "id": "skill-typescript-1",
+        "name": "TypeScript",
+        "category": "Languages",
+        "order": 1,
+        "visible": true
+      },
+      {
+        "id": "skill-python-2",
+        "name": "Python",
+        "category": "Languages",
+        "order": 2,
+        "visible": true
+      },
+      {
+        "id": "skill-c-3",
+        "name": "C++",
+        "category": "Languages",
+        "order": 3,
+        "visible": true
+      },
+      {
+        "id": "skill-tailwind-css-4",
+        "name": "Tailwind CSS",
+        "category": "Languages",
+        "order": 4,
+        "visible": true
+      },
+      {
+        "id": "skill-php-5",
+        "name": "PHP",
+        "category": "Languages",
+        "order": 5,
+        "visible": true
+      },
+      {
+        "id": "skill-mongodb-6",
+        "name": "MongoDB",
+        "category": "Languages",
+        "order": 6,
+        "visible": true
+      },
+      {
+        "id": "skill-postgresql-7",
+        "name": "PostgreSQL",
+        "category": "Languages",
+        "order": 7,
+        "visible": true
+      },
+      {
+        "id": "skill-mysql-8",
+        "name": "MySQL",
+        "category": "Languages",
+        "order": 8,
+        "visible": true
+      },
+      {
+        "id": "skill-node-js-9",
+        "name": "Node.js",
+        "category": "Backend",
+        "order": 9,
+        "visible": true
+      },
+      {
+        "id": "skill-express-js-10",
+        "name": "Express.js",
+        "category": "Backend",
+        "order": 10,
+        "visible": true
+      },
+      {
+        "id": "skill-fastapi-11",
+        "name": "FastAPI",
+        "category": "Backend",
+        "order": 11,
+        "visible": true
+      },
+      {
+        "id": "skill-react-js-12",
+        "name": "React.js",
+        "category": "Frontend",
+        "order": 12,
+        "visible": true
+      },
+      {
+        "id": "skill-next-js-13",
+        "name": "Next.js",
+        "category": "Frontend",
+        "order": 13,
+        "visible": true
+      },
+      {
+        "id": "skill-git-14",
+        "name": "Git",
+        "category": "Tools & DevOps",
+        "order": 14,
+        "visible": true
+      },
+      {
+        "id": "skill-docker-15",
+        "name": "Docker",
+        "category": "Tools & DevOps",
+        "order": 15,
+        "visible": true
+      },
+      {
+        "id": "skill-gemini-api-16",
+        "name": "Gemini API",
+        "category": "Other",
+        "order": 16,
+        "visible": true
+      },
+      {
+        "id": "skill-openai-17",
+        "name": "OpenAI",
+        "category": "Other",
+        "order": 17,
+        "visible": true
+      },
+      {
+        "id": "skill-langchain-18",
+        "name": "LangChain",
+        "category": "Other",
+        "order": 18,
+        "visible": true
+      },
+      {
+        "id": "skill-langgraph-19",
+        "name": "LangGraph",
+        "category": "Other",
+        "order": 19,
+        "visible": true
+      },
+      {
+        "id": "skill-vector-embeddings-20",
+        "name": "Vector Embeddings",
+        "category": "Other",
+        "order": 20,
+        "visible": true
+      },
+      {
+        "id": "skill-rag-architecture-21",
+        "name": "RAG Architecture",
+        "category": "Other",
+        "order": 21,
+        "visible": true
+      },
+      {
+        "id": "skill-n8n-22",
+        "name": "n8n",
+        "category": "Other",
+        "order": 22,
+        "visible": true
+      },
+      {
+        "id": "skill-semantic-search-23",
+        "name": "Semantic Search",
+        "category": "Other",
+        "order": 23,
+        "visible": true
+      },
+      {
+        "id": "skill-restful-api-design-24",
+        "name": "RESTful API Design",
+        "category": "Other",
+        "order": 24,
+        "visible": true
+      }
+    ],
+    "certifications": [],
+    "achievements": [
+      {
+        "id": "astu-hackathon-2025",
+        "title": "1st Place Winner — ASTU Tech Innovation Hackathon",
+        "issuer": "Adama Science and Technology University (ASTU)",
+        "date": "2025",
+        "description": "Designed and built an AI-powered emergency support and automated routing platform.",
+        "url": "",
+        "status": "published",
+        "visible": true,
+        "order": 0
+      }
+    ],
+    "siteSettings": {
+      "seoTitle": "Siham Yimam | Software Developer & AI Specialist",
+      "seoDescription": "Portfolio of Siham Yimam — Software Developer & AI Specialist building web apps with React, Next.js, Node.js, and AI agents.",
+      "ogImageUrl": "/og-image.png",
+      "defaultTheme": "ticket",
+      "showAssistant": true
+    }
+  },
+  "activityLog": [
+    {
+      "id": "1797368708445-cfa6dc",
+      "timestamp": "2026-12-15T21:05:08.445Z",
+      "action": "draft.saved",
+      "summary": "Saved draft portfolio changes."
+    }
+  ]
+}

@@ -14,6 +14,8 @@ type TicketPortfolioProps = {
 };
 
 export default function TicketPortfolio({ profile }: TicketPortfolioProps) {
+  const showAssistant = profile.siteSettings?.showAssistant !== false;
+
   return (
     <main className="ticket-main">
       <TicketNavbar />
@@ -22,7 +24,7 @@ export default function TicketPortfolio({ profile }: TicketPortfolioProps) {
       <TicketSkills profile={profile} />
       <TicketProjects profile={profile} />
       <TicketExperience profile={profile} />
-      <AiAssistant />
+      {showAssistant && <AiAssistant />}
       <TicketContact profile={profile} />
       <TicketFooter profile={profile} />
     </main>

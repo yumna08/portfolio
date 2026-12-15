@@ -15,7 +15,7 @@ export default function Footer({ profile }: FooterProps) {
     <footer className="border-t border-white/10 bg-transparent py-8">
       <div className="container mx-auto flex flex-col items-center justify-between gap-5 px-4 text-center sm:flex-row sm:text-left">
         <p className="text-xs font-black uppercase tracking-[0.28em] text-white">
-          SIHAM YIMAM
+          {profile.name.toUpperCase()}
         </p>
 
         <div className="flex gap-5 text-xs uppercase tracking-widest text-white/45">
@@ -31,7 +31,7 @@ export default function Footer({ profile }: FooterProps) {
         </div>
 
         <p className="text-[10px] uppercase tracking-widest text-white/35">
-          © {year} SIHAM YIMAM. {t("footer.rights")}
+          © {year} {profile.name.toUpperCase()}. {t("footer.rights")}
         </p>
       </div>
     </footer>

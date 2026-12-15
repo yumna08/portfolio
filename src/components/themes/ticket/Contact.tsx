@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import type { PortfolioProfile } from "@/lib/portfolio-schema";
 import InkStamp from "./InkStamp";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useContactForm } from "@/hooks/useContactForm";
 
 type TicketContactProps = {
   profile: PortfolioProfile;
@@ -11,42 +11,18 @@ type TicketContactProps = {
 
 export default function TicketContact({ profile }: TicketContactProps) {
   const { t } = useLanguage();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-
-    try {
-      const saveResponse = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-
-      if (!saveResponse.ok) {
-        const data = (await saveResponse.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || t("contact.errorMsg"));
-      }
-
-      setSent(true);
-      setName("");
-      setEmail("");
-      setMessage("");
-      setTimeout(() => setSent(false), 5000);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : t("contact.errorMsg");
-      setError(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    message,
+    setMessage,
+    loading,
+    sent,
+    error,
+    handleSubmit,
+  } = useContactForm({ fallbackError: t("contact.errorMsg") });
 
   return (
     <section id="contact" className="ticket-section">

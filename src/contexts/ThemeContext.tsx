@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -23,9 +23,35 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const listeners = new Set<() => void>();
 
 function isTheme(value: string | null): value is PortfolioTheme {
   return value === "ticket" || value === "classic";
+}
+
+function subscribeTheme(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getThemeSnapshot(): PortfolioTheme {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  return isTheme(stored) ? stored : DEFAULT_THEME;
+}
+
+function getServerThemeSnapshot(): PortfolioTheme {
+  return DEFAULT_THEME;
+}
+
+function subscribeNoop() {
+  return () => {};
 }
 
 function applyThemeAttribute(theme: PortfolioTheme) {
@@ -33,31 +59,32 @@ function applyThemeAttribute(theme: PortfolioTheme) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<PortfolioTheme>(DEFAULT_THEME);
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    const next = isTheme(stored) ? stored : DEFAULT_THEME;
-    setThemeState(next);
-    applyThemeAttribute(next);
-    setMounted(true);
-  }, []);
+    applyThemeAttribute(theme);
+  }, [theme]);
 
   const setTheme = useCallback((next: PortfolioTheme) => {
-    setThemeState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
     applyThemeAttribute(next);
+    listeners.forEach((listener) => listener());
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => {
-      const next: PortfolioTheme = current === "ticket" ? "classic" : "ticket";
-      window.localStorage.setItem(STORAGE_KEY, next);
-      applyThemeAttribute(next);
-      return next;
-    });
-  }, []);
+    const current = getThemeSnapshot();
+    const next: PortfolioTheme = current === "ticket" ? "classic" : "ticket";
+    setTheme(next);
+  }, [setTheme]);
 
   const value = useMemo(
     () => ({ theme, setTheme, toggleTheme, mounted }),

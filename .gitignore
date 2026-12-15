@@ -10,6 +10,7 @@ out/
 
 # env files
 .env*
+!.env.example
 
 # misc
 .DS_Store
@@ -25,3 +26,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# runtime RAG extraction cache, vectors cache, inbox persistence, and runtime uploads
+folio-data/messages.json
+folio-data/vectors.json
+folio-data/rag/*
+!folio-data/rag/1780844080992-Siham_RAG_Knowledge_Base.pdf
+folio-data/rag/.extracted/
+public/uploads/

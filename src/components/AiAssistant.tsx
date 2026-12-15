@@ -12,30 +12,16 @@ type Message = {
 };
 
 export default function AiAssistant() {
-  const { t, language } = useLanguage();
+  const { t, tList, language } = useLanguage();
   const { theme } = useTheme();
   const isTicket = theme === "ticket";
 
   const [question, setQuestion] = useState("");
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content: t("aiAssistant.welcome"),
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMessages((current) => {
-      if (current.length === 1 && current[0].role === "assistant") {
-        return [{ role: "assistant", content: t("aiAssistant.welcome") }];
-      }
-      return current;
-    });
-  }, [language, t]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -47,10 +33,18 @@ export default function AiAssistant() {
     }
   }, [messages, loading, open]);
 
-  const suggestions: string[] = t("aiAssistant.quickPrompts") || [
-    "What are Siham's top skills?",
-    "Tell me about her RAG AI project.",
-    "Is Siham available for freelance work?",
+  const quickPrompts = tList("aiAssistant.quickPrompts");
+  const suggestions = quickPrompts.length
+    ? quickPrompts
+    : [
+        "What are Siham's top skills?",
+        "Tell me about her RAG AI project.",
+        "Is Siham available for freelance work?",
+      ];
+
+  const displayMessages: Message[] = [
+    { role: "assistant", content: t("aiAssistant.welcome") },
+    ...messages,
   ];
 
   const askAssistant = async (prompt: string) => {
@@ -63,11 +57,7 @@ export default function AiAssistant() {
     setQuestion("");
     setLoading(true);
 
-    // Exclude only the initial welcome message (index 0 assistant message)
-    // to preserve all actual conversation turns in exact chronological order.
-    const history = messages
-      .filter((m, idx) => !(idx === 0 && m.role === "assistant"))
-      .map((m) => ({ role: m.role, content: m.content }));
+    const history = messages.map((m) => ({ role: m.role, content: m.content }));
 
     setMessages((current) => [...current, { role: "user", content: cleanPrompt }]);
 
@@ -195,7 +185,7 @@ export default function AiAssistant() {
               }`}
           >
             <div className="space-y-3">
-              {messages.map((message, index) => (
+              {displayMessages.map((message, index) => (
                 <div
                   key={`${message.role}-${index}`}
                   className={`max-w-[92%] border p-3 text-sm leading-6 ${message.role === "user"
@@ -229,7 +219,7 @@ export default function AiAssistant() {
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={{
-                        a: ({ node, ...props }) => (
+                        a: (props) => (
                           <a
                             {...props}
                             target="_blank"
@@ -237,19 +227,19 @@ export default function AiAssistant() {
                             className="underline underline-offset-2 hover:opacity-80 transition-opacity break-all"
                           />
                         ),
-                        p: ({ node, ...props }) => (
+                        p: (props) => (
                           <p className="mb-2 last:mb-0 leading-6" {...props} />
                         ),
-                        ul: ({ node, ...props }) => (
+                        ul: (props) => (
                           <ul className="list-inside list-disc mb-2 leading-6" {...props} />
                         ),
-                        ol: ({ node, ...props }) => (
+                        ol: (props) => (
                           <ol className="list-inside list-decimal mb-2 leading-6" {...props} />
                         ),
-                        li: ({ node, ...props }) => (
+                        li: (props) => (
                           <li className="mb-1" {...props} />
                         ),
-                        code: ({ node, className, children, ...props }) => (
+                        code: ({ className, children, ...props }) => (
                           <code
                             className={`${className || ""} font-mono text-xs px-1.5 py-0.5 rounded bg-black/15 dark:bg-white/10 break-all`}
                             {...props}

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import type { PortfolioProfile } from "@/lib/portfolio-schema";
 import FadeInSection from "./FadeInSection";
-import { motion } from "framer-motion";
+import WaveBackground from "./WaveBackground";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useContactForm } from "@/hooks/useContactForm";
 
 type ContactProps = {
   profile: PortfolioProfile;
@@ -12,42 +12,18 @@ type ContactProps = {
 
 export default function Contact({ profile }: ContactProps) {
   const { t } = useLanguage();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-
-    try {
-      const saveResponse = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-
-      if (!saveResponse.ok) {
-        const data = (await saveResponse.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || t("contact.errorMsg"));
-      }
-
-      setSent(true);
-      setName("");
-      setEmail("");
-      setMessage("");
-      setTimeout(() => setSent(false), 5000);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : t("contact.errorMsg");
-      setError(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    message,
+    setMessage,
+    loading,
+    sent,
+    error,
+    handleSubmit,
+  } = useContactForm({ fallbackError: t("contact.errorMsg") });
 
   const contactLinks = [
     {
@@ -90,47 +66,7 @@ export default function Contact({ profile }: ContactProps) {
 
   return (
     <section id="contact" className="relative overflow-hidden bg-black py-24 border-t border-white/10">
-      {/* Wave animation background */}
-      <motion.svg
-        className="absolute inset-0 w-full h-full"
-        viewBox="0 0 1200 600"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        <defs>
-          <linearGradient id="waveGradientContact" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.08)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.01)" />
-          </linearGradient>
-        </defs>
-        <motion.path
-          d="M 0,300 Q 300,150 600,300 T 1200,300 L 1200,600 L 0,600 Z"
-          fill="url(#waveGradientContact)"
-          animate={{
-            d: [
-              "M 0,300 Q 300,150 600,300 T 1200,300 L 1200,600 L 0,600 Z",
-              "M 0,250 Q 300,100 600,250 T 1200,250 L 1200,600 L 0,600 Z",
-              "M 0,300 Q 300,150 600,300 T 1200,300 L 1200,600 L 0,600 Z",
-              "M 0,350 Q 300,200 600,350 T 1200,350 L 1200,600 L 0,600 Z",
-              "M 0,300 Q 300,150 600,300 T 1200,300 L 1200,600 L 0,600 Z",
-            ],
-          }}
-          transition={{ repeat: Infinity, duration: 10, ease: "easeInOut" }}
-        />
-        <motion.path
-          d="M 0,350 Q 300,200 600,350 T 1200,350 L 1200,600 L 0,600 Z"
-          fill="rgba(255,255,255,0.03)"
-          animate={{
-            d: [
-              "M 0,350 Q 300,200 600,350 T 1200,350 L 1200,600 L 0,600 Z",
-              "M 0,280 Q 300,130 600,280 T 1200,280 L 1200,600 L 0,600 Z",
-              "M 0,350 Q 300,200 600,350 T 1200,350 L 1200,600 L 0,600 Z",
-              "M 0,420 Q 300,270 600,420 T 1200,420 L 1200,600 L 0,600 Z",
-              "M 0,350 Q 300,200 600,350 T 1200,350 L 1200,600 L 0,600 Z",
-            ],
-          }}
-          transition={{ repeat: Infinity, duration: 12, ease: "easeInOut", delay: 0.5 }}
-        />
-      </motion.svg>
+      <WaveBackground gradientId="waveGradientContact" animatePathLength={false} />
       <div className="container relative z-10 mx-auto px-4">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <FadeInSection>

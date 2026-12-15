@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import type { PortfolioProfile } from "@/lib/portfolio-schema";
+import { getLocalizedProjectDescription } from "@/lib/portfolio-display";
 import FadeInSection from "./FadeInSection";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -12,33 +13,13 @@ type ProjectsProps = {
 };
 
 export default function Projects({ profile }: ProjectsProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const projects = profile.projects;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [viewMode, setViewMode] = useState<"bento" | "list">("bento");
 
-  const getProjectDesc = (id: string, fallback: string) => {
-    switch (id) {
-      case "helpdesk":
-        return t("projects.helpdeskDesc");
-      case "ava":
-        return t("projects.avaDesc");
-      case "bms":
-        return t("projects.bmsDesc");
-      case "ecommerce":
-        return t("projects.ecomDesc");
-      case "mastewal":
-        return t("projects.mastewalDesc");
-      case "movienight":
-        return t("projects.movieDesc");
-      case "mental-health":
-        return t("projects.tsinatDesc");
-      case "koti":
-        return t("projects.kotiDesc");
-      default:
-        return fallback;
-    }
-  };
+  const getProjectDesc = (id: string, fallback: string) =>
+    getLocalizedProjectDescription(id, language, fallback, t);
 
   const selectedProject = useMemo(
     () => (selectedIndex === null ? null : projects[selectedIndex]),
@@ -48,16 +29,25 @@ export default function Projects({ profile }: ProjectsProps) {
   const closePanel = () => setSelectedIndex(null);
 
   const selectByOffset = (offset: number) => {
-    if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex + offset + projects.length) % projects.length);
+    setSelectedIndex((current) =>
+      current === null ? null : (current + offset + projects.length) % projects.length,
+    );
   };
 
   useEffect(() => {
     if (selectedIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closePanel();
-      if (e.key === "ArrowRight") selectByOffset(1);
-      if (e.key === "ArrowLeft") selectByOffset(-1);
+      if (e.key === "Escape") setSelectedIndex(null);
+      if (e.key === "ArrowRight") {
+        setSelectedIndex((current) =>
+          current === null ? null : (current + 1 + projects.length) % projects.length,
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setSelectedIndex((current) =>
+          current === null ? null : (current - 1 + projects.length) % projects.length,
+        );
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -65,7 +55,7 @@ export default function Projects({ profile }: ProjectsProps) {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [selectedIndex]);
+  }, [selectedIndex, projects.length]);
 
   return (
     <section id="projects" className="relative overflow-hidden border-t border-white/10 bg-black py-24">
@@ -127,7 +117,7 @@ export default function Projects({ profile }: ProjectsProps) {
         {viewMode === "bento" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project, index) => {
-              const isFeatured = index === 0; // First item is featured Bento card
+              const isFeatured = Boolean(project.featured ?? index === 0);
               const translatedDesc = getProjectDesc(project.id, project.description);
 
               return (

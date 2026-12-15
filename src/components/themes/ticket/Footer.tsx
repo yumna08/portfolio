@@ -8,13 +8,15 @@ type TicketFooterProps = {
 };
 
 export default function TicketFooter({ profile }: TicketFooterProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
     <footer className="ticket-footer">
       <div className="ticket-footer__inner">
-        <p className="ticket-footer__brand">{t("hero.name")}</p>
+        <p className="ticket-footer__brand">
+          {language === "en" ? profile.name : t("hero.name")}
+        </p>
         <div className="ticket-footer__links">
           <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
             GitHub

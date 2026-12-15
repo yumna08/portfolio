@@ -9,7 +9,12 @@ type TicketAboutProps = {
 };
 
 export default function TicketAbout({ profile }: TicketAboutProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const primaryExperience = profile.experience[0];
+  const educationItems = (profile.educationItems ?? []).filter((e) => e.visible !== false);
+  const primaryEdu = educationItems[0];
+  const achievements = profile.achievements ?? [];
+  const certifications = profile.certifications ?? [];
 
   return (
     <section id="about" className="ticket-section">
@@ -21,10 +26,27 @@ export default function TicketAbout({ profile }: TicketAboutProps) {
 
         <div className="ticket-about">
           <div className="ticket-about__bio">
-            <p>{t("hero.bio")}</p>
+            <p>{language === "en" ? profile.bio : t("hero.bio")}</p>
             <p className="ticket-about__approach">
-              {t("ticket.approach")}: <strong>{t("about.approach")}</strong>
+              {t("ticket.approach")}:{" "}
+              <strong>{language === "en" ? profile.approach : t("about.approach")}</strong>
             </p>
+            {(achievements.length > 0 || certifications.length > 0) && (
+              <ul className="mt-4 space-y-1.5 text-xs font-mono">
+                {achievements.map((ach) => (
+                  <li key={ach.id}>
+                    ★ {ach.title}
+                    {ach.date ? ` (${ach.date})` : ""}
+                  </li>
+                ))}
+                {certifications.map((cert) => (
+                  <li key={cert.id}>
+                    ◆ {cert.title} — {cert.issuer}
+                    {cert.date ? ` (${cert.date})` : ""}
+                  </li>
+                ))}
+              </ul>
+            )}
             <InkStamp label={t("ticket.verified")} variant="navy" />
           </div>
 
@@ -32,21 +54,25 @@ export default function TicketAbout({ profile }: TicketAboutProps) {
             <div>
               <dt>{t("ticket.education")}</dt>
               <dd>
-                {t("about.educationRole")}
+                {primaryEdu ? primaryEdu.degree : profile.education.title}
                 <br />
-                {t("about.educationTitle")} · {t("about.educationPeriod")}
+                {primaryEdu
+                  ? `${primaryEdu.institution} · ${primaryEdu.startDate}${primaryEdu.endDate ? ` – ${primaryEdu.endDate}` : ""}`
+                  : `${profile.education.school} · ${profile.education.period}`}
               </dd>
             </div>
             <div>
               <dt>{t("ticket.base")}</dt>
-              <dd>{t("hero.location")}</dd>
+              <dd>{language === "en" ? profile.city : t("hero.location")}</dd>
             </div>
             <div>
               <dt>{t("ticket.currentRole")}</dt>
               <dd>
-                {t("experience.freelanceRole")}
+                {primaryExperience ? primaryExperience.role : t("experience.freelanceRole")}
                 <br />
-                {t("experience.freelanceCompany")}
+                {primaryExperience
+                  ? primaryExperience.company
+                  : t("experience.freelanceCompany")}
               </dd>
             </div>
           </dl>

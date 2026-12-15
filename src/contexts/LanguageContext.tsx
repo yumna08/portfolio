@@ -1,1122 +1,158 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
+import {
+  LANGUAGES,
+  translations,
+  type Language,
+  type LanguageOption,
+} from "@/data/translations";
 
-export type Language = "en" | "es" | "zh" | "fr" | "de" | "ar";
+export { LANGUAGES, translations, type Language, type LanguageOption };
 
-export interface LanguageOption {
-  code: Language;
-  name: string;
-  nativeName: string;
-  flag: string;
-  dir: "ltr" | "rtl";
-}
+const STORAGE_KEY = "portfolio_language";
+const DEFAULT_LANGUAGE: Language = "en";
 
-export const LANGUAGES: LanguageOption[] = [
-  { code: "en", name: "English", nativeName: "English", flag: "🇬🇧", dir: "ltr" },
-  { code: "es", name: "Spanish", nativeName: "Español", flag: "🇪🇸", dir: "ltr" },
-  { code: "zh", name: "Chinese", nativeName: "中文 (简体)", flag: "🇨🇳", dir: "ltr" },
-  { code: "fr", name: "French", nativeName: "Français", flag: "🇫🇷", dir: "ltr" },
-  { code: "de", name: "German", nativeName: "Deutsch", flag: "🇩🇪", dir: "ltr" },
-  { code: "ar", name: "Arabic", nativeName: "العربية", flag: "🇸🇦", dir: "ltr" },
-];
-
-export const translations = {
-  en: {
-    nav: {
-      about: "About",
-      skills: "Skills",
-      projects: "Projects",
-      experience: "Experience",
-      contact: "Contact",
-      resume: "Resume",
-    },
-    hero: {
-      greeting: "Hello, I'm",
-      name: "Siham Yimam",
-      role: "Software Developer | AI Specialist",
-      tagline: "Manual work doesn't scale. I help businesses turn messy processes into AI agents, RAG systems, and full-stack applications that run themselves.",
-      bio: "Software Engineer & AI Specialist with hands-on experience building scalable web applications, custom AI agents, and RAG search pipelines. 1st Place, ASTU Tech Innovation Hackathon (2025) — built an AI-powered emergency support and automated routing platform.",
-      viewWork: "View Projects",
-      contactMe: "Get In Touch",
-      downloadCv: "Download CV",
-      available: "Available for projects & full-time roles",
-      location: "Addis Ababa, Ethiopia",
-      ticketNumber: "TICKET #SY-2026-DEV",
-      boardingPass: "BOARDING PASS / SOFTWARE ENGINEER",
-    },
-    about: {
-      title: "About Me",
-      subtitle: "Crafting digital experiences with precision and passion.",
-      bioHeading: "Software Engineer & AI specialist",
-      bio1: "I specialize in building full-stack web applications, AI agents, RAG document search tools, and workflow automations with React, Next.js, Node.js, Python, PostgreSQL, and MongoDB.",
-      bio2: "Whether developing complex database management systems, AI-powered RAG pipelines, or responsive frontend experiences, I craft code that is performant, secure, and user-centric.",
-      approach: "AI Agents / RAG Systems / Full-Stack Automation",
-      educationTitle: "Adama Science and Technology University (ASTU)",
-      educationRole: "B.Sc. in Software Engineering",
-      educationPeriod: "2024 – 2028",
-      educationDesc: "Rigorous coursework in Data Structures, Algorithms, Database Systems, Web Development, UI/UX Design, and Software Architecture.",
-      quickFacts: "Quick Details",
-    },
-    skills: {
-      title: "Skills & Tech Stack",
-      subtitle: "Technologies and tools I work with daily.",
-      frontend: "Frontend Development",
-      backend: "Backend & APIs",
-      database: "Databases & Storage",
-      tools: "Tools & Workflow",
-    },
-    projects: {
-      title: "Featured Projects",
-      subtitle: "A selection of web applications, AI tools, and full-stack systems.",
-      liveDemo: "Live Demo",
-      sourceCode: "Code",
-      viewProject: "Explore Project",
-      all: "All Projects",
-      helpdeskDesc: "A full-stack IT support ticket and help desk management platform featuring end-to-end ticket submission, status tracking, automated notification workflows, and RBAC admin dashboards. Reduced ticket resolution time by 35% across 200+ monthly support inquiries.",
-      avaDesc: "An elegant, high-end luxury brand showcase web application built with Next.js, responsive gallery layouts, smooth micro-animations, and premium dark-mode aesthetics. Achieved a 98/100 Lighthouse performance score with sub-second page loads.",
-      bmsDesc: "A complete end-to-end Bootcamp Management System managing student enrollments, course progression, instructor assignments, and attendance logging. Streamlined enrollment tracking for 150+ students with 99.9% REST API uptime.",
-      ecomDesc: "A feature-rich full-stack e-commerce store with real-time product filtering, interactive shopping cart, secure authentication, and checkout workflows. Processed 500+ mock transactions with sub-100ms real-time cart update latency.",
-      mastewalDesc: "An advanced Retrieval-Augmented Generation (RAG) AI application leveraging LLM integration, LangChain workflows, and vector document indexing to perform semantic context searches.",
-      movieDesc: "A modern movie exploration and discovery application powered by TMDB API featuring real-time search, trending film carousels, and custom watchlists. Handled 1,000+ daily API requests with optimized client-side caching.",
-      tsinatDesc: "A compassionate mental health and emotional well-being platform providing accessible self-care guidance, crisis support directories, and wellness resources. Served 300+ community members with 100% accessible self-care resources.",
-      kotiDesc: "A full-stack booking and catering management system streamlining event inquiries, custom menu selections, reservation scheduling, order tracking, and administrative management dashboards.",
-    },
-    experience: {
-      title: "Work Experience",
-      subtitle: "My professional journey and industry contributions.",
-      freelanceRole: "AI & Full-Stack Solutions Developer",
-      freelanceCompany: "Freelance / Self-Employed",
-      freelancePeriod: "2025 – Present",
-      freelanceLoc: "Addis Ababa, Ethiopia · Remote",
-      freelanceDesc: "Architecting custom AI agents, RAG document search engines, workflow automations (n8n/Python), and full-stack web applications.",
-      internRole: "Software Development Intern",
-      internCompany: "Information Network Security Administration (INSA)",
-      internPeriod: "2026 – Present",
-      internLoc: "Addis Ababa, Ethiopia",
-      internDesc: "Collaborated with a 5-developer team to build scalable web applications and deliver secure software features on tight sprint cycles, participating in Agile code reviews to reduce rework by 20%.",
-      trackerRole: "Backend Developer",
-      trackerCompany: "Tracker",
-      trackerPeriod: "2025 – Present",
-      trackerLoc: "Addis Ababa, Ethiopia",
-      trackerDesc: "Implemented JWT-based authentication securing 100+ users, designed 10+ RESTful APIs with RBAC, and optimized database queries to improve response times by 30%.",
-    },
-    contact: {
-      title: "Get In Touch",
-      subtitle: "Have a project in mind or want to discuss opportunities? Send a message below.",
-      nameLabel: "Your Name",
-      namePlaceholder: "Jane Doe",
-      emailLabel: "Your Email",
-      emailPlaceholder: "jane@example.com",
-      messageLabel: "Your Message",
-      messagePlaceholder: "Hi Siham, I'd like to discuss a project...",
-      sendBtn: "Send Message",
-      sending: "Sending...",
-      successMsg: "Thank you! Your message has been sent successfully.",
-      errorMsg: "Oops! Something went wrong. Please try again.",
-      directEmail: "Direct Email",
-      locationLabel: "Location",
-      socials: "Connect",
-    },
-    aiAssistant: {
-      title: "AI Assistant",
-      subtitle: "Ask me anything about Siham's skills, experience, or projects.",
-      placeholder: "Ask a question about Siham's background...",
-      send: "Send",
-      welcome: "Hi! I'm Siham's Assistant. I can tell you about her skills, experience, or projects. How can I help you today?",
-      quickPrompts: [
-        "What are her main skills?",
-        "Tell me about her RAG AI project.",
-        "Is Siham available for freelance work?",
-      ],
-    },
-    departures: {
-      title: "PROJECTS & PORTFOLIO",
-      destination: "PROJECT",
-      status: "STATUS",
-      gate: "GATE",
-      time: "TIME",
-      onTime: "ACTIVE",
-      active: "ACTIVE",
-    },
-    footer: {
-      rights: "All rights reserved.",
-      designedBy: "Designed & Built by Siham Yimam",
-    },
-    ticket: {
-      boardingPass: "BOARDING PASS",
-      from: "FROM",
-      to: "TO",
-      nextBuild: "Your next build",
-      viewItinerary: "View projects",
-      collectCv: "Collect CV",
-      serial: "SERIAL",
-      manifest: "ABOUT",
-      aboutPassenger: "About Me",
-      approach: "Approach",
-      verified: "VERIFIED",
-      education: "Education",
-      base: "Base",
-      currentRole: "Current role",
-      correspondence: "CONTACT",
-      leaveNote: "Leave a note",
-      dropLine: "Drop a line for projects, collaborations, or questions.",
-      email: "Email",
-      phone: "Phone",
-      desk: "Desk",
-      name: "Name",
-      message: "Message",
-      sendReceipt: "Send message",
-      postmarking: "Postmarking…",
-      stamped: "Message stamped & filed.",
-      logbook: "EXPERIENCE",
-      experienceStamps: "Work Experience",
-      departures: "PROJECTS",
-      projectBoard: "Featured Projects",
-      tearOpen: "View project →",
-      tearClosed: "Close project ←",
-      stub: "CARD",
-      liveDemo: "Live Demo",
-      equipment: "SKILLS",
-      skillsLedger: "Tech Stack & Tools",
-      endOfRoll: "END OF ROLL",
-      open: "OPEN",
-      reply: "REPLY",
-      statusLive: "LIVE",
-      statusRepo: "REPO",
-      statusHold: "HOLD",
-      statusAvailable: "AVAILABLE",
-      statusShipped: "SHIPPED",
-      statusArchive: "ARCHIVE",
-    },
-  },
-  es: {
-    nav: {
-      about: "Sobre mí",
-      skills: "Habilidades",
-      projects: "Proyectos",
-      experience: "Experiencia",
-      contact: "Contacto",
-      resume: "Currículum",
-    },
-    hero: {
-      greeting: "Hola, soy",
-      name: "Siham Yimam",
-      role: "Desarrolladora Full-Stack",
-      tagline: "Construyendo aplicaciones web escalables y productos digitales limpios que generan impacto.",
-      bio: "Desarrolladora full-stack creando aplicaciones web con React, Next.js y Node.js. Disfruto convirtiendo ideas en software funcional y elegante.",
-      viewWork: "Ver Proyectos",
-      contactMe: "Contactar",
-      downloadCv: "Descargar CV",
-      available: "Disponible para proyectos y tiempo completo",
-      location: "Addis Abeba, Etiopía",
-      ticketNumber: "BILLETE #SY-2026-DEV",
-      boardingPass: "TARJETA DE EMBARQUE / INGENIERA DE SOFTWARE",
-    },
-    about: {
-      title: "Sobre Mí",
-      subtitle: "Creando experiencias digitales con precisión y pasión.",
-      bioHeading: "Desarrolladora Full-Stack Apasionada",
-      bio1: "Me especializo en crear aplicaciones web full-stack con tecnologías modernas como React, Next.js, TypeScript y Node.js. Mi enfoque es diseñar interfaces limpias e intuitivas respaldadas por una arquitectura de servidor sólida.",
-      bio2: "Ya sea desarrollando sistemas de gestión de bases de datos complejos, interfaces de IA basadas en RAG o experiencias frontend adaptativas, escribo código de alto rendimiento y fácil de mantener.",
-      approach: "Minimalista / Funcional / Escalable",
-      educationTitle: "Educación y Aprendizaje",
-      educationRole: "Aprendizaje Autodidacta e Independiente",
-      educationPeriod: "2020 – Presente",
-      educationDesc: "Dominio continuo del desarrollo web moderno, algoritmos, arquitectura de sistemas e integración de IA a través de proyectos prácticos.",
-      quickFacts: "Datos Rápidos",
-    },
-    skills: {
-      title: "Habilidades y Tecnologías",
-      subtitle: "Tecnologías y herramientas con las que trabajo a diario.",
-      frontend: "Desarrollo Frontend",
-      backend: "Backend y APIs",
-      database: "Bases de Datos y Almacenamiento",
-      tools: "Herramientas y Flujo de Trabajo",
-    },
-    projects: {
-      title: "Proyectos Destacados",
-      subtitle: "Una selección de aplicaciones web, herramientas de IA y sistemas full-stack.",
-      liveDemo: "Ver En Vivo",
-      sourceCode: "Código GitHub",
-      viewProject: "Explorar Proyecto",
-      all: "Todos los Proyectos",
-      helpdeskDesc: "Una plataforma integral de gestión de tickets de soporte técnico e Help Desk. Incluye seguimiento de estados, flujos de notificaciones automáticas, control de acceso por roles y panel de administración.",
-      avaDesc: "Una elegante aplicación web para la exhibición de marcas de lujo. Construida con arquitectura moderna de Next.js, galerías interactivas y animaciones fluidas en modo oscuro.",
-      bmsDesc: "Un sistema completo de gestión de Bootcamps para instituciones educativas. Gestiona inscripciones de estudiantes, progreso de módulos, asistencia y servicios API RESTful.",
-      ecomDesc: "Una tienda de comercio electrónico completa con filtrado en tiempo real, carrito de compras interactivo, autenticación segura de usuarios y diseño adaptable a cualquier dispositivo.",
-      mastewalDesc: "Una aplicación de IA avanzada basada en RAG. Utiliza integración de LLM, LangChain e indexación vectorial para realizar búsquedas semánticas y proporcionar respuestas precisas.",
-      movieDesc: "Una aplicación moderna de exploración de películas impulsada por la API de TMDB. Incluye búsqueda en tiempo real, tendencias, géneros y lista de seguimiento personalizada.",
-      tsinatDesc: "Una plataforma dedicada a la concienciación sobre la salud mental y el bienestar emocional. Proporciona recursos de autocuidado, directorio de apoyo y un diseño accesible.",
-      kotiDesc: "Una plataforma integral de gestión de reservas y servicio de catering. Incluye solicitudes de reserva, personalización de menús, calendario de eventos y panel de administración.",
-    },
-    experience: {
-      title: "Experiencia Laboral",
-      subtitle: "Mi trayectoria profesional y contribuciones en la industria.",
-      freelanceRole: "Desarrolladora Full-Stack Freelance",
-      freelanceCompany: "Autónoma",
-      freelancePeriod: "2025 – Presente",
-      freelanceLoc: "Etiopía · Remoto",
-      freelanceDesc: "Diseño y desarrollo de aplicaciones web full-stack y soluciones de IA personalizadas, abarcando desde UI/UX hasta el despliegue.",
-      internRole: "Pasante de Desarrollo de Software",
-      internCompany: "Administración de Seguridad de Redes (INSA)",
-      internPeriod: "2026 – Presente",
-      internLoc: "Addis Abeba, Etiopía",
-      internDesc: "Colaboración en un equipo de 5 desarrolladores para crear aplicaciones web escalables y entregar funciones seguras en ciclos ágiles.",
-      trackerRole: "Desarrolladora Backend",
-      trackerCompany: "Tracker",
-      trackerPeriod: "2025 – Presente",
-      trackerLoc: "Addis Abeba, Etiopía",
-      trackerDesc: "Implementación de autenticación basada en JWT asegurando más de 100 usuarios, diseño de más de 10 APIs RESTful con RBAC y optimización de consultas para mejorar tiempos de respuesta en un 30%.",
-    },
-    contact: {
-      title: "Ponerse en Contacto",
-      subtitle: "¿Tienes un proyecto en mente o quieres hablar de oportunidades? Envía un mensaje abajo.",
-      nameLabel: "Tu Nombre",
-      namePlaceholder: "María García",
-      emailLabel: "Tu Correo",
-      emailPlaceholder: "maria@ejemplo.com",
-      messageLabel: "Tu Mensaje",
-      messagePlaceholder: "Hola Siham, me gustaría hablar sobre un proyecto...",
-      sendBtn: "Enviar Mensaje",
-      sending: "Enviando...",
-      successMsg: "¡Gracias! Tu mensaje ha sido enviado correctamente.",
-      errorMsg: "¡Ups! Algo salió mal. Por favor, inténtalo de nuevo.",
-      directEmail: "Correo Directo",
-      locationLabel: "Ubicación",
-      socials: "Conectar",
-    },
-    aiAssistant: {
-      title: "Asistente IA",
-      subtitle: "Pregúntame cualquier cosa sobre las habilidades, experiencia o proyectos de Siham.",
-      placeholder: "Haz una pregunta sobre el perfil de Siham...",
-      send: "Enviar",
-      welcome: "¡Hola! Soy el asistente virtual del portafolio de Siham. ¡Pregúntame sobre sus tecnologías o proyectos!",
-      quickPrompts: [
-        "¿Cuáles son las principales habilidades de Siham?",
-        "Háblame de su proyecto de IA RAG.",
-        "¿Está Siham disponible para trabajos freelance?",
-      ],
-    },
-    departures: {
-      title: "SALIDAS Y HORARIOS",
-      destination: "DESTINO",
-      status: "ESTADO",
-      gate: "PUERTA",
-      time: "HORA",
-      onTime: "A TIEMPO",
-      active: "ACTIVO",
-    },
-    footer: {
-      rights: "Todos los derechos reservados.",
-      designedBy: "Diseñado y Desarrollado por Siham Yimam",
-    },
-    ticket: {
-      boardingPass: "TARJETA DE EMBARQUE",
-      from: "DESDE",
-      to: "HACIA",
-      nextBuild: "Tu próximo proyecto",
-      viewItinerary: "Ver itinerario",
-      collectCv: "Obtener CV",
-      serial: "SERIE",
-      manifest: "MANIFIESTO",
-      aboutPassenger: "Sobre la pasajera",
-      approach: "Enfoque",
-      verified: "VERIFICADO",
-      education: "Educación",
-      base: "Base",
-      currentRole: "Rol actual",
-      correspondence: "CORRESPONDENCIA",
-      leaveNote: "Dejar una nota",
-      dropLine: "Escribe una línea para proyectos, colaboraciones o preguntas.",
-      email: "Correo",
-      phone: "Teléfono",
-      desk: "Ubicación",
-      name: "Nombre",
-      message: "Mensaje",
-      sendReceipt: "Enviar recibo",
-      postmarking: "Sellando…",
-      stamped: "Mensaje sellado y archivado.",
-      logbook: "DIARIO DE ABORDO",
-      experienceStamps: "Sellos de experiencia",
-      departures: "SALIDAS",
-      projectBoard: "Tablero de proyectos",
-      tearOpen: "Abrir ticket ↓",
-      tearClosed: "Cerrar ticket ↑",
-      stub: "TALÓN",
-      liveDemo: "Ver demo",
-      equipment: "EQUIPAMIENTO",
-      skillsLedger: "Libro de habilidades",
-      endOfRoll: "FIN DEL ROLLO",
-      open: "ABIERTO",
-      reply: "RESPONDER",
-      statusLive: "EN VIVO",
-      statusRepo: "CÓDIGO",
-      statusHold: "EN ESPERA",
-      statusAvailable: "DISPONIBLE",
-      statusShipped: "ENVIADO",
-      statusArchive: "ARCHIVO",
-    },
-  },
-  zh: {
-    nav: {
-      about: "关于我",
-      skills: "技能专长",
-      projects: "精选项目",
-      experience: "工作经历",
-      contact: "联系方式",
-      resume: "个人简历",
-    },
-    hero: {
-      greeting: "你好，我是",
-      name: "西哈姆·伊马姆 (Siham Yimam)",
-      role: "全栈开发工程师",
-      tagline: "构建高扩展性 Web 应用与优质数字产品，打造卓越用户体验。",
-      bio: "专注于 React、Next.js 和 Node.js 的全栈工程师。热衷于将创意转化为高效、干净且功能完善的软件。",
-      viewWork: "查看项目",
-      contactMe: "联系我",
-      downloadCv: "下载简历",
-      available: "可承接项目及全职工作",
-      location: "埃塞俄比亚 · 亚的斯亚贝巴",
-      ticketNumber: "机票号 #SY-2026-DEV",
-      boardingPass: "登机牌 / 软件工程师",
-    },
-    about: {
-      title: "关于我",
-      subtitle: "用专注与热情塑造卓越的数字体验。",
-      bioHeading: "热衷于创新的全栈工程师",
-      bio1: "我精通使用 React、Next.js、TypeScript 和 Node.js 等现代技术栈构建全栈 Web 应用程序。注重设计直观优雅的前端界面，并提供强壮可靠的后端架构支持。",
-      bio2: "无论是开发复杂的数据库管理系统、基于 RAG 的 AI 智能应用，还是响应式前端交互，我都致力于编写高性能、易维护且以用户为中心的代码。",
-      approach: "极简 / 实用 / 可扩展",
-      educationTitle: "教育与自学历程",
-      educationRole: "自主学习与持续深造",
-      educationPeriod: "2020 – 至今",
-      educationDesc: "通过实战项目开发，深入掌握现代 Web 开发、算法、系统架构及 AI 技术的应用。",
-      quickFacts: "快速了解",
-    },
-    skills: {
-      title: "技能与技术栈",
-      subtitle: "我日常工作中使用的技术与开发工具。",
-      frontend: "前端开发",
-      backend: "后端与 API",
-      database: "数据库与存储",
-      tools: "工具与工作流",
-    },
-    projects: {
-      title: "精选项目",
-      subtitle: "展现 Web 应用、AI 驱动工具及全栈系统的代表作品。",
-      liveDemo: "在线演示",
-      sourceCode: "GitHub 源码",
-      viewProject: "浏览项目",
-      all: "所有项目",
-      helpdeskDesc: "一个全栈IT支持工单和帮助台管理平台。具有端到端工单提交、状态跟踪、自动通知工作流、基于角色的权限控制(RBAC)以及管理员管理仪表板功能。",
-      avaDesc: "一个高雅、高端的奢侈品牌展示Web应用程序。采用现代Next.js架构构建，包含响应式图库布局、丝滑微动画、奢华暗黑美学和互动产品展示。",
-      bmsDesc: "一个面向教育机构的端到端训练营管理系统(BMS)。管理学生报名、课程模块进度、导师分配、出勤记录、动态报告和健壮的REST API服务。",
-      ecomDesc: "一个功能丰富的全栈电子商务平台。具备实时商品筛选、交互式购物车、安全用户身份验证、结算工作流和全设备响应式设计。",
-      mastewalDesc: "一个高级的检索增强生成(RAG) AI应用程序。利用大语言模型集成、LangChain工作流和向量文档索引，进行语义上下文搜索并回答用户查询。",
-      movieDesc: "一个由TMDB API驱动的现代电影探索和发现应用程序。包括实时电影搜索、热门影片轮播、流派分类、详细演职人员信息和自定义看单。",
-      tsinatDesc: "一个关怀心理健康和情绪福祉的意识平台。提供无障碍自我护理指南、危机支持联系目录、健康资源和社区关怀，采用令人平静的设计。",
-      kotiDesc: "全栈餐饮及活动预订管理平台。支持活动在线预订、自定义菜单选择、日程安排、订单状态跟踪及后台管理仪表板。",
-    },
-    experience: {
-      title: "工作经历",
-      subtitle: "我的职业发展历程与技术实践。",
-      freelanceRole: "自由职业全栈工程师",
-      freelanceCompany: "自由职业",
-      freelancePeriod: "2025 – 至今",
-      freelanceLoc: "埃塞俄比亚 · 远程",
-      freelanceDesc: "构建定制化 AI Agent、RAG 检索系统与全栈 Web 应用，涵盖从 UI/UX 设计到上线部署的完整流程。",
-      internRole: "软件开发实习生",
-      internCompany: "网络安全管理局 (INSA)",
-      internPeriod: "2026 – 至今",
-      internLoc: "埃塞俄比亚，亚的斯亚贝巴",
-      internDesc: "与 5 人开发团队协作构建可扩展 Web 应用，在敏捷周期中交付安全软件功能，参与代码评审以减少 20% 的返工率。",
-      trackerRole: "后端开发者",
-      trackerCompany: "Tracker",
-      trackerPeriod: "2025 – 至今",
-      trackerLoc: "埃塞俄比亚，亚的斯亚贝巴",
-      trackerDesc: "实现基于 JWT 的身份验证，保障 100+ 用户安全；设计 10+ 个带有 RBAC 的 RESTful API，并优化数据库查询将响应速度提升 30%。",
-    },
-    contact: {
-      title: "与我联系",
-      subtitle: "有项目合作意向或招聘需求？欢迎随时给我发消息。",
-      nameLabel: "您的姓名",
-      namePlaceholder: "张三",
-      emailLabel: "您的邮箱",
-      emailPlaceholder: "zhangsan@example.com",
-      messageLabel: "留言内容",
-      messagePlaceholder: "你好 Siham，我想探讨一个项目合作...",
-      sendBtn: "发送消息",
-      sending: "发送中...",
-      successMsg: "谢谢！您的消息已成功发送。",
-      errorMsg: "抱歉，出现错误，请稍后重试。",
-      directEmail: "电子邮箱",
-      locationLabel: "常驻地点",
-      socials: "社交链接",
-    },
-    aiAssistant: {
-      title: "AI 助手",
-      subtitle: "随时向我提问关于 Siham 的技能、项目及工作背景。",
-      placeholder: "输入关于 Siham 的问题...",
-      send: "发送",
-      welcome: "你好！我是 Siham 的 AI 作品集助手。欢迎询问关于她的技术栈、项目经验或背景！",
-      quickPrompts: [
-        "Siham 最擅长的核心技能是什么？",
-        "介绍一下她的 RAG AI 项目。",
-        "Siham 目前是否承接自由职业项目？",
-      ],
-    },
-    departures: {
-      title: "航班与日程表",
-      destination: "目的地",
-      status: "状态",
-      gate: "登机口",
-      time: "时间",
-      onTime: "准点",
-      active: "活跃",
-    },
-    footer: {
-      rights: "保留所有权利。",
-      designedBy: "设计与开发：Siham Yimam",
-    },
-    ticket: {
-      boardingPass: "登机牌",
-      from: "出发地",
-      to: "目的地",
-      nextBuild: "您的下一个项目",
-      viewItinerary: "查看行程",
-      collectCv: "领取简历",
-      serial: "序列号",
-      manifest: "旅客舱单",
-      aboutPassenger: "关于旅客",
-      approach: "工作理念",
-      verified: "已验证",
-      education: "教育背景",
-      base: "基地",
-      currentRole: "当前职位",
-      correspondence: "通信联络",
-      leaveNote: "留下留言",
-      dropLine: "如有项目合作、咨询或问题，欢迎留言。",
-      email: "邮箱",
-      phone: "电话",
-      desk: "工位",
-      name: "姓名",
-      message: "留言内容",
-      sendReceipt: "发送回执",
-      postmarking: "盖章投递中…",
-      stamped: "信件已盖章并归档。",
-      logbook: "航海/工作日志",
-      experienceStamps: "履历印章",
-      departures: "出发航班",
-      projectBoard: "项目告示板",
-      tearOpen: "撕开查看 ↓",
-      tearClosed: "折叠收起 ↑",
-      stub: "票根",
-      liveDemo: "在线演示",
-      equipment: "装备清单",
-      skillsLedger: "技能账本",
-      endOfRoll: "卷轴终点",
-      open: "开放",
-      reply: "回复",
-      statusLive: "已上线",
-      statusRepo: "源码",
-      statusHold: "候补",
-      statusAvailable: "可使用",
-      statusShipped: "已交付",
-      statusArchive: "归档",
-    },
-  },
-  fr: {
-    nav: {
-      about: "À propos",
-      skills: "Compétences",
-      projects: "Projets",
-      experience: "Expérience",
-      contact: "Contact",
-      resume: "CV",
-    },
-    hero: {
-      greeting: "Bonjour, je suis",
-      name: "Siham Yimam",
-      role: "Développeuse Full-Stack",
-      tagline: "Conception d'applications web évolutives et de produits numériques performants.",
-      bio: "Développeuse full-stack créant des applications web modernes avec React, Next.js et Node.js. J'aime transformer des idées en logiciels élégants.",
-      viewWork: "Voir les Projets",
-      contactMe: "Me Contacter",
-      downloadCv: "Télécharger le CV",
-      available: "Disponible pour projets & opportunités",
-      location: "Addis-Abeba, Éthiopie",
-      ticketNumber: "BILLET #SY-2026-DEV",
-      boardingPass: "CARTE D'EMBARQUEMENT / INGÉNIEURE LOGICIEL",
-    },
-    about: {
-      title: "À Propos de Moi",
-      subtitle: "Créer des expériences numériques avec précision et passion.",
-      bioHeading: "Développeuse Full-Stack Passionnée",
-      bio1: "Je suis spécialisée dans le développement d'applications web full-stack utilisant des technologies modernes telles que React, Next.js, TypeScript et Node.js. Mon objectif est de concevoir des interfaces claires appuyées par une architecture serveur solide.",
-      bio2: "Qu'il s'agisse de concevoir des systèmes de gestion de bases de données complexes, des applications IA basées sur le RAG ou des interfaces réactives, je développe un code performant et maintenable.",
-      approach: "Minimaliste / Fonctionnel / Évolutif",
-      educationTitle: "Éducation & Apprentissage",
-      educationRole: "Apprentissage Autodidacte & Indépendant",
-      educationPeriod: "2020 – Présent",
-      educationDesc: "Perfectionnement continu en développement web moderne, algorithmes, architecture système et intégration d'IA grâce à la réalisation de projets pratiques.",
-      quickFacts: "Informations Rapides",
-    },
-    skills: {
-      title: "Compétences & Technologies",
-      subtitle: "Technologies et outils utilisés au quotidien.",
-      frontend: "Développement Frontend",
-      backend: "Backend & APIs",
-      database: "Bases de Données & Stockage",
-      tools: "Outils & Méthodologies",
-    },
-    projects: {
-      title: "Projets En Vedette",
-      subtitle: "Une sélection d'applications web, d'outils IA et de systèmes full-stack.",
-      liveDemo: "Démo en Direct",
-      sourceCode: "Code GitHub",
-      viewProject: "Découvrir le Projet",
-      all: "Tous les Projets",
-      helpdeskDesc: "Une plateforme complète de gestion de tickets de support informatique et d'assistance. Propose le suivi des statuts en temps réel, des flux de notifications automatisés, le contrôle d'accès basé sur les rôles et un tableau de bord d'administration.",
-      avaDesc: "Une application web élégante pour vitrine de marques de luxe. Conçue avec Next.js, des dispositions de galerie réactives, des animations fluides et une esthétique sombre haut de gamme.",
-      bmsDesc: "Un système complet de gestion de bootcamps (BMS) pour établissements d'enseignement. Gère les inscriptions des étudiants, la progression des modules, la présence et les services API RESTful.",
-      ecomDesc: "Une boutique e-commerce complète avec filtrage des produits en temps réel, panier d'achat interactif, authentification sécurisée et mise en page réactive.",
-      mastewalDesc: "Une application IA avancée basée sur RAG. Utilise l'intégration d'LLM, LangChain et l'indexation vectorielle pour des recherches sémantiques précises.",
-      movieDesc: "Une application moderne d'exploration de films alimentée par l'API TMDB. Propose des recherches en temps réel, les tendances actuelles, la catégorisation par genre et une liste d'envies.",
-      tsinatDesc: "Une plateforme dédiée à la sensibilisation à la santé mentale et au bien-être émotionnel. Offre des guides d'auto-soin, des annuaires de soutien et des ressources communautaires.",
-      kotiDesc: "Une plateforme complète de gestion de réservations et de service traiteur. Propose des demandes de réservation fluides, la personnalisation des menus, un calendrier d'événements et un tableau de bord d'administration.",
-    },
-    experience: {
-      title: "Expérience Professionnelle",
-      subtitle: "Mon parcours professionnel et mes réalisations.",
-      freelanceRole: "Développeuse Full-Stack Indépendante",
-      freelanceCompany: "Freelance",
-      freelancePeriod: "2025 – Présent",
-      freelanceLoc: "Éthiopie · À distance",
-      freelanceDesc: "Architecture et développement d'agents IA, systèmes RAG et applications web full-stack, de la conception UI/UX au déploiement.",
-      internRole: "Stagiaire Développeuse Logiciel",
-      internCompany: "Administration de la Sécurité des Réseaux (INSA)",
-      internPeriod: "2026 – Présent",
-      internLoc: "Addis-Abeba, Éthiopie",
-      internDesc: "Collaboration au sein d'une équipe de 5 développeurs pour concevoir des applications web évolutives et livrer des fonctionnalités sécurisées en cycles agiles.",
-      trackerRole: "Développeuse Backend",
-      trackerCompany: "Tracker",
-      trackerPeriod: "2025 – Présent",
-      trackerLoc: "Addis-Abeba, Éthiopie",
-      trackerDesc: "Mise en œuvre d'une authentification JWT sécurisant plus de 100 utilisateurs, conception de plus de 10 API RESTful avec RBAC et optimisation des requêtes de base de données pour améliorer les temps de réponse de 30 %.",
-    },
-    contact: {
-      title: "Me Contacter",
-      subtitle: "Un projet en tête ou une opportunité à discuter ? Envoyez un message ci-dessous.",
-      nameLabel: "Votre Nom",
-      namePlaceholder: "Sophie Martin",
-      emailLabel: "Votre Email",
-      emailPlaceholder: "sophie@example.com",
-      messageLabel: "Votre Message",
-      messagePlaceholder: "Bonjour Siham, je souhaite échanger sur un projet...",
-      sendBtn: "Envoyer le Message",
-      sending: "Envoi en cours...",
-      successMsg: "Merci ! Votre message a été envoyé avec succès.",
-      errorMsg: "Oups ! Une erreur est survenue. Veuillez réessayer.",
-      directEmail: "Email Direct",
-      locationLabel: "Localisation",
-      socials: "Réseaux Sociaux",
-    },
-    aiAssistant: {
-      title: "Assistant IA",
-      subtitle: "Posez-moi vos questions sur les compétences, projets ou le parcours de Siham.",
-      placeholder: "Posez une question sur le profil de Siham...",
-      send: "Envoyer",
-      welcome: "Bonjour ! Je suis l'assistant IA du portfolio de Siham. N'hésitez pas à poser des questions sur son parcours ou ses projets !",
-      quickPrompts: [
-        "Quelles sont les principales compétences de Siham ?",
-        "Parlez-moi de son projet RAG IA.",
-        "Est-elle disponible pour des missions freelance ?",
-      ],
-    },
-    departures: {
-      title: "DÉPARTS ET HORAIRES",
-      destination: "DESTINATION",
-      status: "STATUT",
-      gate: "PORTE",
-      time: "HEURE",
-      onTime: "À L'HEURE",
-      active: "ACTIF",
-    },
-    footer: {
-      rights: "Tous droits réservés.",
-      designedBy: "Conçu et développé par Siham Yimam",
-    },
-    ticket: {
-      boardingPass: "CARTE D'EMBARQUEMENT",
-      from: "DE",
-      to: "VERS",
-      nextBuild: "Votre projet",
-      viewItinerary: "Voir l'itinéraire",
-      collectCv: "Télécharger le CV",
-      serial: "N° SÉRIE",
-      manifest: "MANIFESTE",
-      aboutPassenger: "À propos du passager",
-      approach: "Approche",
-      verified: "VÉRIFIÉ",
-      education: "Éducation",
-      base: "Base",
-      currentRole: "Rôle actuel",
-      correspondence: "CORRESPONDANCE",
-      leaveNote: "Laissez un mot",
-      dropLine: "Laissez un message pour des projets, collaborations ou questions.",
-      email: "Email",
-      phone: "Téléphone",
-      desk: "Bureau",
-      name: "Nom",
-      message: "Message",
-      sendReceipt: "Envoyer le reçu",
-      postmarking: "Envoi en cours…",
-      stamped: "Message tamponné & archivé.",
-      logbook: "CARNET DE BORD",
-      experienceStamps: "Tampons d'expérience",
-      departures: "DÉPARTS",
-      projectBoard: "Tableau des projets",
-      tearOpen: "Ouvrir le billet ↓",
-      tearClosed: "Fermer le billet ↑",
-      stub: "COUPON",
-      liveDemo: "Démo en direct",
-      equipment: "ÉQUIPEMENT",
-      skillsLedger: "Registre de compétences",
-      endOfRoll: "FIN DU ROULEAU",
-      open: "OUVERT",
-      reply: "RÉPONDRE",
-      statusLive: "EN LIGNE",
-      statusRepo: "DÉPÔT",
-      statusHold: "EN ATTENTE",
-      statusAvailable: "DISPONIBLE",
-      statusShipped: "LIVRÉ",
-      statusArchive: "ARCHIVE",
-    },
-  },
-  de: {
-    nav: {
-      about: "Über mich",
-      skills: "Fähigkeiten",
-      projects: "Projekte",
-      experience: "Erfahrung",
-      contact: "Kontakt",
-      resume: "Lebenslauf",
-    },
-    hero: {
-      greeting: "Hallo, ich bin",
-      name: "Siham Yimam",
-      role: "Full-Stack-Entwicklerin",
-      tagline: "Entwicklung skalierbarer Webanwendungen und sauberer digitaler Produkte mit Wirkung.",
-      bio: "Full-Stack-Entwicklerin für moderne Web-Apps mit React, Next.js und Node.js. Ich verwandle Ideen in funktionale Software.",
-      viewWork: "Projekte ansehen",
-      contactMe: "Kontakt aufnehmen",
-      downloadCv: "CV herunterladen",
-      available: "Verfügbar für Projekte & Vollzeitstellen",
-      location: "Addis Abeba, Äthiopien",
-      ticketNumber: "TICKET #SY-2026-DEV",
-      boardingPass: "BORDKARTE / SOFTWARE-INGENIEURIN",
-    },
-    about: {
-      title: "Über Mich",
-      subtitle: "Digitale Erlebnisse mit Präzision und Leidenschaft gestalten.",
-      bioHeading: "Leidenschaftliche Full-Stack-Entwicklerin",
-      bio1: "Ich bin auf die Entwicklung von Full-Stack-Webanwendungen mit modernen Technologien wie React, Next.js, TypeScript und Node.js spezialisiert. Mein Fokus liegt auf klaren Benutzeroberflächen und stabiler Serverarchitektur.",
-      bio2: "Ob komplexe Datenbankverwaltungssysteme, RAG-basierte KI-Anwendungen oder responsive Frontends – ich schreibe sauberen, performanten und wartbaren Code.",
-      approach: "Minimalistisch / Funktional / Skalierbar",
-      educationTitle: "Ausbildung & Selbststudium",
-      educationRole: "Selbstständiges Lernen & Weiterbildung",
-      educationPeriod: "2020 – Heute",
-      educationDesc: "Kontinuierliches Erlernen moderner Webentwicklung, Algorithmen, Systemarchitektur und KI-Integration durch praktische Projekte.",
-      quickFacts: "Kurzübersicht",
-    },
-    skills: {
-      title: "Fähigkeiten & Tech-Stack",
-      subtitle: "Technologien und Tools, mit denen ich täglich arbeite.",
-      frontend: "Frontend-Entwicklung",
-      backend: "Backend & APIs",
-      database: "Datenbanken & Speicher",
-      tools: "Tools & Workflow",
-    },
-    projects: {
-      title: "Ausgewählte Projekte",
-      subtitle: "Eine Auswahl an Webanwendungen, KI-Tools und Full-Stack-Systemen.",
-      liveDemo: "Live-Demo",
-      sourceCode: "GitHub Code",
-      viewProject: "Projekt erkunden",
-      all: "Alle Projekte",
-      helpdeskDesc: "Eine umfassende IT-Support-Ticket- und Helpdesk-Verwaltungsplattform. Bietet durchgängige Ticket-Übermittlung, Statusverfolgung, automatisierte Benachrichtigungs-Workflows, rollenbasierte Zugriffskontrolle und Administrations-Dashboards.",
-      avaDesc: "Eine elegante Webanwendung zur Präsentation von Luxusmarken. Entwickelt mit moderner Next.js-Architektur, meisterhaften Mikroanimationen und erstklassiger Dark-Mode-Ästhetik.",
-      bmsDesc: "Ein vollständiges Bootcamp-Managementsystem (BMS) für Bildungseinrichtungen. Verwaltet Studentenanmeldungen, Kursfortschritte, Anwesenheit und robuste REST-API-Dienste.",
-      ecomDesc: "Ein funktionsreicher Full-Stack-E-Commerce-Shop mit Produktfilterung in Echtzeit, interaktiver Warenkorbverwaltung, sicherer Benutzerauthentifizierung und responsivem Design.",
-      mastewalDesc: "Eine fortschrittliche RAG-KI-Anwendung. Nutzt LLM-Integration, LangChain-Workflows und Vektordokument-Indexierung für hochpräzise, kontextbezogene Antworten.",
-      movieDesc: "Eine moderne Film-Entdeckungs-App, angetrieben von der TMDB-API. Enthält Echtzeit-Filmsuche, Trends, Genrekategorisierungen und benutzerdefinierte Merklisten.",
-      tsinatDesc: "Eine Plattform für mentale Gesundheit und emotionales Wohlbefinden. Bietet leicht zugängliche Selbstpflege-Anleitungen, Krisenunterstützungs-Verzeichnisse und Gemeinschaftsressourcen.",
-      kotiDesc: "Eine umfassende Buchungs- und Catering-Management-Plattform für Veranstaltungen. Bietet unkomplizierte Buchungsanfragen, Menü-Anpassung, Veranstaltungskalender und Administrations-Dashboard.",
-    },
-    experience: {
-      title: "Berufserfahrung",
-      subtitle: "Mein beruflicher Werdegang und meine Projekte.",
-      freelanceRole: "Freiberufliche Full-Stack-Entwicklerin",
-      freelanceCompany: "Freiberuflich",
-      freelancePeriod: "2025 – Heute",
-      freelanceLoc: "Äthiopien · Remote",
-      freelanceDesc: "Konzeption und Entwicklung von maßgeschneiderten KI-Agenten, RAG-Systemen und Full-Stack-Webanwendungen vom UI/UX-Design bis zum Deployment.",
-      internRole: "Software-Entwickler-Praktikantin",
-      internCompany: "Netzwerksicherheitsverwaltung (INSA)",
-      internPeriod: "2026 – Heute",
-      internLoc: "Addis Abeba, Äthiopien",
-      internDesc: "Zusammenarbeit in einem 5-köpfigen Entwicklerteam zum Aufbau skalierbarer Webanwendungen und zur Bereitstellung sicherer Softwarefunktionen in agilen Sprints.",
-      trackerRole: "Backend-Entwicklerin",
-      trackerCompany: "Tracker",
-      trackerPeriod: "2025 – Heute",
-      trackerLoc: "Addis Abeba, Äthiopien",
-      trackerDesc: "Implementierung einer JWT-basierten Authentifizierung zur Sicherung von über 100 Benutzern, Entwurf von über 10 RESTful-APIs mit RBAC und Optimierung von Datenbankabfragen zur Verbesserung der Antwortzeiten um 30 %.",
-    },
-    contact: {
-      title: "Kontakt Aufnehmen",
-      subtitle: "Haben Sie ein Projekt im Sinn oder möchten Sie Möglichkeiten besprechen? Senden Sie eine Nachricht.",
-      nameLabel: "Ihr Name",
-      namePlaceholder: "Max Mustermann",
-      emailLabel: "Ihre E-Mail",
-      emailPlaceholder: "max@beispiel.de",
-      messageLabel: "Ihre Nachricht",
-      messagePlaceholder: "Hallo Siham, ich möchte ein Projekt besprechen...",
-      sendBtn: "Nachricht Senden",
-      sending: "Wird gesendet...",
-      successMsg: "Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.",
-      errorMsg: "Hoppla! Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-      directEmail: "Direkte E-Mail",
-      locationLabel: "Standort",
-      socials: "Netzwerke",
-    },
-    aiAssistant: {
-      title: "KI-Assistent",
-      subtitle: "Fragen Sie mich alles über Sihams Fähigkeiten, Erfahrung oder Projekte.",
-      placeholder: "Frage zu Sihams Hintergrund stellen...",
-      send: "Senden",
-      welcome: "Hallo! Ich bin Sihams KI-Portfolio-Assistent. Fragen Sie mich gerne nach ihrem Tech-Stack oder ihren Projekten!",
-      quickPrompts: [
-        "Was sind Sihams wichtigste Fähigkeiten?",
-        "Erzähl mir von ihrem RAG-KI-Projekt.",
-        "Ist Siham für Freelance-Projekte verfügbar?",
-      ],
-    },
-    departures: {
-      title: "ABFLÜGE UND FLUGPLAN",
-      destination: "ZIELORT",
-      status: "STATUS",
-      gate: "GATE",
-      time: "ZEIT",
-      onTime: "PÜNKTLICH",
-      active: "AKTIV",
-    },
-    footer: {
-      rights: "Alle Rechte vorbehalten.",
-      designedBy: "Entworfen & Entwickelt von Siham Yimam",
-    },
-    ticket: {
-      boardingPass: "BORDKARTE",
-      from: "VON",
-      to: "NACH",
-      nextBuild: "Ihr nächstes Projekt",
-      viewItinerary: "Reiseplan ansehen",
-      collectCv: "CV abholen",
-      serial: "SERIENNUMMER",
-      manifest: "PASSAGIERLISTE",
-      aboutPassenger: "Über den Passagier",
-      approach: "Ansatz",
-      verified: "BESTÄTIGT",
-      education: "Ausbildung",
-      base: "Basis",
-      currentRole: "Aktuelle Rolle",
-      correspondence: "KORRESPONDENZ",
-      leaveNote: "Nachricht hinterlassen",
-      dropLine: "Schreiben Sie mir für Projekte, Kooperationen oder Fragen.",
-      email: "E-Mail",
-      phone: "Telefon",
-      desk: "Standort",
-      name: "Name",
-      message: "Nachricht",
-      sendReceipt: "Beleg senden",
-      postmarking: "Stempeln…",
-      stamped: "Nachricht gestempelt & abgelegt.",
-      logbook: "LOGBUCH",
-      experienceStamps: "Erfahrungsstempel",
-      departures: "ABFLÜGE",
-      projectBoard: "Projekt-Tafel",
-      tearOpen: "Ticket öffnen ↓",
-      tearClosed: "Ticket schließen ↑",
-      stub: "ABSCHNITT",
-      liveDemo: "Live-Demo",
-      equipment: "AUSRÜSTUNG",
-      skillsLedger: "Fähigkeiten-Buch",
-      endOfRoll: "ENDE DER ROLLE",
-      open: "OFFEN",
-      reply: "ANTWORTEN",
-      statusLive: "LIVE",
-      statusRepo: "REPO",
-      statusHold: "WARTEN",
-      statusAvailable: "VERFÜGBAR",
-      statusShipped: "GELIEFERT",
-      statusArchive: "ARCHIV",
-    },
-  },
-  ar: {
-    nav: {
-      about: "عنّي",
-      skills: "المهارات",
-      projects: "المشاريع",
-      experience: "الخبرة",
-      contact: "التواصل",
-      resume: "السيرة الذاتية",
-    },
-    hero: {
-      greeting: "مرحباً، أنا",
-      name: "سهام إمام",
-      role: "مطورة الويب الشامل (Full-Stack)",
-      tagline: "بناء تطبيقات ويب قابلة للتوسع ومنتجات رقمية أنيقة ذات أثر حقيقي.",
-      bio: "مطورة Full-Stack متخصصة في بناء تطبيقات الويب باستخدام React و Next.js و Node.js. أحب تحويل الأفكار إلى برمجيات عالية الكفاءة.",
-      viewWork: "عرض المشاريع",
-      contactMe: "تواصل معي",
-      downloadCv: "تحميل السيرة الذاتية",
-      available: "متاحة للمشاريع الحرة والوظائف الكاملة",
-      location: "أديس أبابا، إثيوبيا",
-      ticketNumber: "تذكرة #SY-2026-DEV",
-      boardingPass: "بطاقة صعود / مهندسة برمجيات",
-    },
-    about: {
-      title: "نبذة عنّي",
-      subtitle: "صناعة تجارب رقمية بإتقان وشغف عاليين.",
-      bioHeading: "مطورة Full-Stack شغوفة بالإبتكار",
-      bio1: "أنا متخصصة في تطوير تطبيقات الويب الشاملة باستخدام أحدث التقنيات مثل React و Next.js و TypeScript و Node.js. ينصب تركيزي على تصميم واجهات مستخدم سلسة مدعومة ببنية خادم قوية.",
-      bio2: "سواء كان ذلك تطوير أنظمة إدارة قواعد بيانات معقدة، أو تطبيقات الذكاء الاصطناعي القائمة على RAG، أو واجهات متجاوبة، أضمن كتابة كود برمجي عالي الأداء وسهل الصيانة.",
-      approach: "بسيط / عملي / قابل للتوسع",
-      educationTitle: "التعليم والتعلم الذاتي",
-      educationRole: "التعلم الذاتي والمستمر",
-      educationPeriod: "2020 – الحالي",
-      educationDesc: "إتقان مستمر لتطوير الويب الحديث، الخوارزميات، بنية الأنظمة وتطبيقات الذكاء الاصطناعي من خلال المشاريع العملية.",
-      quickFacts: "حقائق سريعة",
-    },
-    skills: {
-      title: "المهارات والتقنيات",
-      subtitle: "التقنيات والأدوات التي أستخدمها يومياً.",
-      frontend: "تطوير الواجهة الأمامية",
-      backend: "الخلفية والـ APIs",
-      database: "قواعد البيانات والتخزين",
-      tools: "الأدوات وبيئة العمل",
-    },
-    projects: {
-      title: "المشاريع المميزة",
-      subtitle: "مجموعة مختارة من تطبيقات الويب وأدوات الذكاء الاصطناعي والأنظمة المتكاملة.",
-      liveDemo: "معاينة حية",
-      sourceCode: "شفرة GitHub",
-      viewProject: "استكشاف المشروع",
-      all: "جميع المشاريع",
-      helpdeskDesc: "منصة متكاملة لإدارة تذاكر الدعم الفني والمساعدة. تتميز بمتابعة حالة التذاكر، وسير العمل التلقائي للإشعارات، والتحكم بالوصول القائم على الأدوار، وللوحة تحكم إدارية شاملة لحل استفسارات العملاء بكل كفاءة.",
-      avaDesc: "تطبيق ويب فاخر وأنيق لعرض العلامات التجارية الفاخرة. تم بناؤه باستخدام Next.js، ومعارض صور متجاوبة، وتحريكات سلسة للغاية، وتصميم داكن راقي لتعزيز تجربة المستخدم.",
-      bmsDesc: "نظام شامل ومتكامل لإدارة المعسكرات التدريبية (BMS) للمؤسسات التعليمية. يدير تسجيل الطلاب، وتقدم المناهج الدراسية، وتتبع الحضور، والتقارير التفاعلية وخدمات REST API.",
-      ecomDesc: "منصة تجارة إلكترونية متكاملة تزخر بالعديد من الميزات مثل تصفية المنتجات الفورية، وسلة التسوق التفاعلية، والمصادقة الآمنة للمستخدمين، وتصميم متجاوب لجميع الأجهزة.",
-      mastewalDesc: "تطبيق ذكاء اصطناعي متقدم يعتمد على تقنية RAG. يستفيد من دمج نماذج اللغات الكبيرة، وسلاسل LangChain، وفهرسة المستندات المتجهة لتوفير إجابات سياقية ودقيقة جداً.",
-      movieDesc: "تطبيق عصري لاستكشاف ومتابعة الأفلام يعتمد على بيانات TMDB API. يتضمن البحث الفوري عن الأفلام، والأفلام الرائجة، والتصنيف حسب النوع، وقائمة المشاهدة الخاصة.",
-      tsinatDesc: "منصة مخصصة للتوعية بالصحة النفسية والرفاهية العاطفية. توفر إرشادات العناية بالذات، ودليل الدعم عند الأزمات، ومصادر التوعية ضمن تصميم هادئ وسهل الاستخدام.",
-      kotiDesc: "منصة متكاملة لإدارة حجز الوجبات والمناسبات. تتميز بإدارة طلبات الحجز، وتخصيص قوائم الطعام، وجدول مواعيد الفعاليات، ومتابعة حالة الطلبات ولوحة تحكم إدارية.",
-    },
-    experience: {
-      title: "الخبرة العملية",
-      subtitle: "مسيرتي المهنية وإنجازاتي البرمجية.",
-      freelanceRole: "مطورة Full-Stack مستقلة",
-      freelanceCompany: "عمل حر",
-      freelancePeriod: "2025 – الحالي",
-      freelanceLoc: "إثيوبيا · عن بُعد",
-      freelanceDesc: "تصميم وتطوير وكلاء الذكاء الاصطناعي وأنظمة RAG وتطبيقات الويب الكاملة، من تصميم UI/UX حتى النشر.",
-      internRole: "متدربة تطوير برمجيات",
-      internCompany: "إدارة أمن شبكات المعلومات (INSA)",
-      internPeriod: "2026 – الحالي",
-      internLoc: "أديس أبابا، إثيوبيا",
-      internDesc: "التعاون مع فريق مكون من 5 مطورين لبناء تطبيقات ويب قابلة للتوسع وتقديم ميزات برمجية آمنة وفق دورات عمل مرنة (Agile).",
-      trackerRole: "مطورة Backend",
-      trackerCompany: "Tracker",
-      trackerPeriod: "2025 – الحالي",
-      trackerLoc: "أديس أبابا، إثيوبيا",
-      trackerDesc: "تطوير نظام توثيق مبني على JWT لتأمين أكثر من 100 مستخدم، وتصميم أكثر من 10 واجهات برمجة تطبيقات RESTful مع التحكم في الصلاحيات (RBAC)، وتحسين الاستعلامات لزيادة السرعة بنسبة 30%.",
-    },
-    contact: {
-      title: "تواصل معي",
-      subtitle: "هل لديك مشروع في الذهن أو ترغب في مناقشة فرصة عمل؟ أرسل رسالة أدناه.",
-      nameLabel: "الاسم",
-      namePlaceholder: "سارة أحمد",
-      emailLabel: "البريد الإلكتروني",
-      emailPlaceholder: "sara@example.com",
-      messageLabel: "الرسالة",
-      messagePlaceholder: "مرحباً سهام، أود مناقشة مشروع جديد...",
-      sendBtn: "إرسال الرسالة",
-      sending: "جاري الإرسال...",
-      successMsg: "شكراً لك! تم إرسال رسالتك بنجاح.",
-      errorMsg: "عذراً! حدث خطأ ما، يرجى المحاولة مرة أخرى.",
-      directEmail: "البريد المباشر",
-      locationLabel: "الموقع",
-      socials: "تواصل معي",
-    },
-    aiAssistant: {
-      title: "مساعد الذكاء الاصطناعي",
-      subtitle: "إسألني أي شيء عن مهارات سهام، مشاريعها، أو خبراتها.",
-      placeholder: "إسأل سؤالاً عن خلفية سهام البرمجية...",
-      send: "إرسال",
-      welcome: "أهلاً بك! أنا مساعد الذكاء الاصطناعي الخاص بسهام. يمكنك سؤالي عن تقنياتها ومشاريعها!",
-      quickPrompts: [
-        "ما هي أبرز مهارات سهام البرمجية؟",
-        "حدثني عن مشروع الذكاء الاصطناعي RAG الخاص بها.",
-        "هل سهام متاحة للعمل الحر؟",
-      ],
-    },
-    departures: {
-      title: "جدول المغادرة والمواعيد",
-      destination: "الوجهة",
-      status: "الحالة",
-      gate: "البوابة",
-      time: "الوقت",
-      onTime: "في الموعد",
-      active: "نشط",
-    },
-    footer: {
-      rights: "جميع الحقوق محفوظة.",
-      designedBy: "تصميم وتطوير سهام إمام",
-    },
-    ticket: {
-      boardingPass: "بطاقة صعود الطائرة",
-      from: "من",
-      to: "إلى",
-      nextBuild: "مشروعك القادم",
-      viewItinerary: "عرض برنامج الرحلة",
-      collectCv: "استلام السيرة الذاتية",
-      serial: "الرقم التسلسلي",
-      manifest: "قائمة الركاب",
-      aboutPassenger: "عن المسافرة",
-      approach: "منهج العمل",
-      verified: "موثق",
-      education: "التعليم",
-      base: "المقر",
-      currentRole: "الدور الحالي",
-      correspondence: "المراسلات",
-      leaveNote: "اترك رسالة",
-      dropLine: "تواصل معي للمشاريع، التعاون، أو الاستفسارات.",
-      email: "البريد الإلكتروني",
-      phone: "الهاتف",
-      desk: "المكتب",
-      name: "الاسم",
-      message: "الرسالة",
-      sendReceipt: "إرسال الإيصال",
-      postmarking: "جاري الختم...",
-      stamped: "تم ختم الرسالة وحفظها.",
-      logbook: "سجل السفر والخبرة",
-      experienceStamps: "أختام الخبرة",
-      departures: "رحلات المغادرة",
-      projectBoard: "لوحة المشاريع",
-      tearOpen: "افتح التذكرة ↓",
-      tearClosed: "أغلق التذكرة ↑",
-      stub: "قسيمة التذكرة",
-      liveDemo: "معاينة حية",
-      equipment: "المعدات والتقنيات",
-      skillsLedger: "سجل المهارات",
-      endOfRoll: "نهاية التذكرة",
-      open: "متاح",
-      reply: "رد",
-      statusLive: "مباشر",
-      statusRepo: "مستودع",
-      statusHold: "معلق",
-      statusAvailable: "متوفر",
-      statusShipped: "مكتمل",
-      statusArchive: "أرشيف",
-    },
-  },
-};
+type TranslationNode = string | readonly string[] | { readonly [key: string]: TranslationNode };
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   currentLanguageOption: LanguageOption;
-  t: (path: string) => any;
+  t: (path: string) => string;
+  tList: (path: string) => string[];
   dir: "ltr" | "rtl";
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const listeners = new Set<() => void>();
+
+function isLanguage(value: string | null): value is Language {
+  return Boolean(value && LANGUAGES.some((item) => item.code === value));
+}
+
+function subscribeLanguage(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getLanguageSnapshot(): Language {
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (isLanguage(saved)) return saved;
+
+  const navLang = navigator.language.split("-")[0] ?? null;
+  return isLanguage(navLang) ? navLang : DEFAULT_LANGUAGE;
+}
+
+function getServerLanguageSnapshot(): Language {
+  return DEFAULT_LANGUAGE;
+}
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function resolveTranslationNode(root: TranslationNode, path: string): TranslationNode | undefined {
+  let current: TranslationNode | undefined = root;
+  for (const key of path.split(".")) {
+    if (current && typeof current === "object" && !Array.isArray(current) && key in current) {
+      current = (current as Record<string, TranslationNode>)[key];
+    } else {
+      return undefined;
+    }
+  }
+  return current;
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+
+  const currentLanguageOption = useMemo(
+    () => LANGUAGES.find((l) => l.code === language) || LANGUAGES[0],
+    [language],
+  );
 
   useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("portfolio_language") as Language | null;
-    if (saved && LANGUAGES.some((l) => l.code === saved)) {
-      setLanguageState(saved);
-    } else {
-      // Auto detect browser language
-      const navLang = navigator.language.split("-")[0];
-      if (LANGUAGES.some((l) => l.code === navLang)) {
-        setLanguageState(navLang as Language);
-      }
-    }
-  }, []);
+    if (!mounted) return;
+    document.documentElement.lang = currentLanguageOption.code;
+    document.documentElement.dir = currentLanguageOption.dir;
+  }, [currentLanguageOption, mounted]);
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
+  const setLanguage = useCallback((lang: Language) => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("portfolio_language", lang);
+      window.localStorage.setItem(STORAGE_KEY, lang);
       const opt = LANGUAGES.find((l) => l.code === lang);
       if (opt) {
         document.documentElement.lang = opt.code;
         document.documentElement.dir = opt.dir;
       }
+      listeners.forEach((listener) => listener());
     }
-  };
+  }, []);
 
-  useEffect(() => {
-    if (mounted) {
-      const opt = LANGUAGES.find((l) => l.code === language);
-      if (opt) {
-        document.documentElement.lang = opt.code;
-        document.documentElement.dir = opt.dir;
-      }
-    }
-  }, [language, mounted]);
-
-  const currentLanguageOption = LANGUAGES.find((l) => l.code === language) || LANGUAGES[0];
-  const dir = currentLanguageOption.dir;
-
-  const t = (path: string): any => {
-    const keys = path.split(".");
-    let current: any = translations[language] || translations.en;
-    let fallback: any = translations.en;
-
-    for (const key of keys) {
-      if (current && current[key] !== undefined) {
-        current = current[key];
-      } else {
-        current = undefined;
-        break;
-      }
-    }
-
-    if (current !== undefined) return current;
-
-    // Fallback to English if key missing
-    for (const key of keys) {
-      if (fallback && fallback[key] !== undefined) {
-        fallback = fallback[key];
-      } else {
-        return path;
-      }
-    }
-    return fallback;
-  };
-
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage, currentLanguageOption, t, dir }}>
-      {children}
-    </LanguageContext.Provider>
+  const lookup = useCallback(
+    (path: string): TranslationNode | undefined => {
+      const langTree = (translations[language] || translations.en) as TranslationNode;
+      return (
+        resolveTranslationNode(langTree, path) ??
+        resolveTranslationNode(translations.en as TranslationNode, path)
+      );
+    },
+    [language],
   );
+
+  const t = useCallback(
+    (path: string): string => {
+      const value = lookup(path);
+      return typeof value === "string" ? value : path;
+    },
+    [lookup],
+  );
+
+  const tList = useCallback(
+    (path: string): string[] => {
+      const value = lookup(path);
+      return Array.isArray(value) ? [...value] : [];
+    },
+    [lookup],
+  );
+
+  const value = useMemo<LanguageContextType>(
+    () => ({
+      language,
+      setLanguage,
+      currentLanguageOption,
+      t,
+      tList,
+      dir: currentLanguageOption.dir,
+    }),
+    [language, setLanguage, currentLanguageOption, t, tList],
+  );
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

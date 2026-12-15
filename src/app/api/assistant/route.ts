@@ -1,39 +1,52 @@
 import { NextResponse } from "next/server";
-import { answerWithPortfolioContext, type ChatMessage } from "@/lib/rag";
+import { executeAssistantRequest } from "@/lib/assistant-handler";
+import {
+  RATE_LIMIT_RULES,
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/rate-limit";
+import { readJsonBodySafe, safeErrorResponse, validateCsrfOrigin } from "@/lib/request-security";
+import { logSecurityEvent } from "@/lib/security-log";
 
 export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as {
-      question?: string;
-      locale?: string;
-      history?: ChatMessage[];
-      messages?: ChatMessage[];
-    };
-    const question = body.question?.trim();
+  const csrf = validateCsrfOrigin(request);
+  if (!csrf.ok) return csrf.response;
 
-    if (!question) {
-      return NextResponse.json(
-        { error: "Please ask a question." },
-        { status: 400 },
-      );
+  const rateLimit = await checkRateLimit(request, RATE_LIMIT_RULES.assistant);
+  if (!rateLimit.allowed) {
+    return rateLimitResponse(rateLimit);
+  }
+
+  const ip = getClientIp(request);
+
+  try {
+    const parsedBody = await readJsonBodySafe(request, 65_536);
+    if (!parsedBody.ok) return parsedBody.response;
+    const body = parsedBody.data;
+
+    const result = await executeAssistantRequest(body);
+
+    if (!result.ok) {
+      logSecurityEvent({
+        event: "api.validation_failed",
+        path: "/api/assistant",
+        method: "POST",
+        ip,
+        reason: "Invalid assistant payload",
+      });
+      return safeErrorResponse(result.status, result.error);
     }
 
-    const history = body.history || body.messages || [];
-    const result = await answerWithPortfolioContext(question, body.locale, history);
-
-    return NextResponse.json({
-      answer: result.answer,
-      sources: result.sources.map((source) => ({
-        id: source.id,
-        title: source.title,
-      })),
+    return NextResponse.json(result.data);
+  } catch {
+    logSecurityEvent({
+      event: "api.server_error",
+      path: "/api/assistant",
+      method: "POST",
+      ip,
+      reason: "Assistant execution error",
     });
-  } catch (err) {
-    console.error("Assistant API error:", err);
-    return NextResponse.json(
-      { error: "The assistant could not answer right now." },
-      { status: 500 },
-    );
+    return safeErrorResponse(500, "The assistant could not answer right now.");
   }
 }
-

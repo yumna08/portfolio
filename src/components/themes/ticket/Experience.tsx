@@ -10,33 +10,7 @@ type TicketExperienceProps = {
 
 export default function TicketExperience({ profile }: TicketExperienceProps) {
   const { t } = useLanguage();
-
-  const experiences = [
-    {
-      role: t("experience.internRole"),
-      company: t("experience.internCompany"),
-      period: t("experience.internPeriod"),
-      location: t("experience.internLoc"),
-      description: t("experience.internDesc"),
-      type: "internship",
-    },
-    {
-      role: t("experience.trackerRole"),
-      company: t("experience.trackerCompany"),
-      period: t("experience.trackerPeriod"),
-      location: t("experience.trackerLoc"),
-      description: t("experience.trackerDesc"),
-      type: "backend",
-    },
-    {
-      role: t("experience.freelanceRole"),
-      company: t("experience.freelanceCompany"),
-      period: t("experience.freelancePeriod"),
-      location: t("experience.freelanceLoc"),
-      description: t("experience.freelanceDesc"),
-      type: "solutions",
-    },
-  ];
+  const experiences = profile.experience;
 
   return (
     <section id="experience" className="ticket-section">
@@ -47,8 +21,11 @@ export default function TicketExperience({ profile }: TicketExperienceProps) {
         </header>
 
         <ol className="ticket-experience">
-          {experiences.map((job) => (
-            <li key={`${job.role}-${job.period}`} className="ticket-experience__item">
+          {experiences.map((job, idx) => (
+            <li
+              key={job.id ?? `${job.role}-${job.period}-${idx}`}
+              className="ticket-experience__item"
+            >
               <div className="ticket-experience__period font-mono">{job.period}</div>
               <div className="ticket-experience__body">
                 <div className="ticket-experience__title-row">
@@ -59,6 +36,13 @@ export default function TicketExperience({ profile }: TicketExperienceProps) {
                   {job.company} · {job.location}
                 </p>
                 <p>{job.description}</p>
+                {job.responsibilities && job.responsibilities.length > 0 && (
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs opacity-85">
+                    {job.responsibilities.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))}
