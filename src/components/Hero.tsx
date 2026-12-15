@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { PortfolioProfile } from "@/lib/portfolio-schema";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type HeroProps = {
@@ -11,19 +11,20 @@ type HeroProps = {
 
 const Hero = ({ profile }: HeroProps) => {
   const { t, language } = useLanguage();
+  const reducedMotion = useReducedMotion();
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <div id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 md:pt-16">
       <div className="absolute inset-0 z-0 overflow-hidden">
         {/* Split background - Inclined */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-black" />
           <div 
-            className="absolute inset-0 bg-white" 
+            className="hidden md:block absolute inset-0 bg-white"
             style={{ clipPath: 'polygon(0 0, 53% 0, 47% 100%, 0 100%)' }}
           />
         </div>
@@ -57,11 +58,10 @@ const Hero = ({ profile }: HeroProps) => {
           className="absolute inset-0 overflow-hidden opacity-40 md:opacity-60 mix-blend-difference"
         >
           <motion.svg
+            aria-hidden="true"
             className="absolute inset-0 w-full h-full"
             viewBox="0 0 1200 600"
             preserveAspectRatio="xMidYMid slice"
-            animate={{ pathLength: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
           >
             <defs>
               <linearGradient id="waveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -103,58 +103,59 @@ const Hero = ({ profile }: HeroProps) => {
 
       <div className="relative z-10 w-full flex flex-col md:flex-row min-h-screen">
         <motion.div 
-          initial={{ opacity: 0, x: -60, scale: 0.96 }}
+          initial={reducedMotion ? false : { opacity: 0, x: -40, scale: 0.98 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
-          className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col gap-8 items-center justify-center bg-transparent py-8"
+          className="relative w-full md:w-1/2 md:min-h-screen flex flex-col gap-6 items-center justify-center bg-white md:bg-transparent px-6 pt-10 pb-14 md:py-8 [clip-path:polygon(0_0,100%_0,100%_92%,0_100%)] md:[clip-path:none]"
         >
           <motion.div
-            initial={{ scale: 0.86, rotate: -6, y: 22, opacity: 0 }}
+            initial={reducedMotion ? false : { scale: 0.86, rotate: -6, y: 22, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, y: 0, opacity: 1 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ scale: 1.045, rotate: 2, y: -6 }}
+            whileHover={reducedMotion ? undefined : { scale: 1.045, rotate: 2, y: -6 }}
             className="relative"
           >
             <motion.div
+              aria-hidden="true"
               className="absolute -inset-8 rounded-full bg-black/5 blur-2xl"
-              animate={{ opacity: [0.35, 0.8, 0.35], scale: [0.98, 1.08, 0.98] }}
+              animate={reducedMotion ? undefined : { opacity: [0.35, 0.8, 0.35], scale: [0.98, 1.08, 0.98] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.div
+              aria-hidden="true"
               className="absolute -inset-2 rounded-full border border-black/10 md:border-black/5"
-              animate={{ rotate: 360 }}
+              animate={reducedMotion ? undefined : { rotate: 360 }}
               transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
             />
             <Image
               src={profile.avatarUrl || "/bestcarton.png"}
               alt={profile.name}
-              width={200}
-              height={200}
+              width={232}
+              height={290}
               unoptimized
-              className="relative rounded-full shadow-2xl"
-              style={{ width: "auto", height: "auto" }}
+              className="relative rounded-full shadow-2xl w-[192px] h-[240px] md:w-[232px] md:h-[290px] object-cover object-top"
               priority
             />
           </motion.div>
-          
+
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.7 }}
-            className="flex gap-8 text-black z-50 mt-4 p-4 rounded-full bg-black/5 backdrop-blur-sm border border-black/5 shadow-sm"
+            className="flex gap-8 text-black z-30 mt-4 p-4 rounded-full bg-black/5 backdrop-blur-sm border border-black/5 shadow-sm"
           >
-            <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3-.3 6-1.5 6-7a5.2 5.2 0 0 0-1.5-3.8 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.6a12 12 0 0 0-6 0C5.3 1.1 4.2 1.4 4.2 1.4a4.2 4.2 0 0 0-.1 3.2A5.2 5.2 0 0 0 2.6 12c0 5.4 3 6.7 6 7-.3.3-.5.7-.5 1.5v4"></path></svg>
+            <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-gray-600 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3-.3 6-1.5 6-7a5.2 5.2 0 0 0-1.5-3.8 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.6a12 12 0 0 0-6 0C5.3 1.1 4.2 1.4 4.2 1.4a4.2 4.2 0 0 0-.1 3.2A5.2 5.2 0 0 0 2.6 12c0 5.4 3 6.7 6 7-.3.3-.5.7-.5 1.5v4"></path></svg>
             </a>
-            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-blue-600 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
             </a>
-            <a href={profile.links.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-blue-500 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+            <a href={profile.links.telegram} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hover:text-blue-500 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
             </a>
-            <a href={`mailto:${profile.email}`} className="hover:text-red-500 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <a href={`mailto:${profile.email}`} aria-label="Email" className="hover:text-red-500 hover:-translate-y-2 hover:scale-110 drop-shadow-md transition-all duration-300">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
             </a>
           </motion.div>
         </motion.div>
@@ -164,7 +165,7 @@ const Hero = ({ profile }: HeroProps) => {
           animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.95, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
-          className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col items-center justify-center px-6 py-8"
+          className="w-full md:w-1/2 md:min-h-screen flex flex-col items-center justify-center px-6 py-10 md:py-8"
         >
           <motion.span
             aria-hidden="true"

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -73,23 +75,43 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-black/80 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
-      } py-4`}
+          ? "bg-black/85 backdrop-blur-md border-b border-white/10 shadow-sm"
+          : "bg-black/70 backdrop-blur-md md:bg-transparent md:backdrop-blur-none"
+      } py-2.5 md:py-4`}
     >
-      <div className="container mx-auto px-4 flex justify-start sm:justify-center items-center gap-4">
-        <div className="flex gap-2 items-center">
+      <div className="container mx-auto px-3 sm:px-4 flex flex-col gap-2.5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+        <div className="flex w-full items-center justify-between gap-2 md:hidden">
+          <Link
+            href="#home"
+            className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-white/90"
+          >
+            SY · DEV
+          </Link>
+          <div className="flex items-center gap-1.5">
+            <ThemeToggle />
+            <LanguageSwitcher />
+          </div>
+        </div>
+
+        <div className="hidden md:block" aria-hidden="true" />
+
+        <div className="flex justify-center gap-2 items-center">
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-label={link.label}
               title={link.label}
-              className="grid h-10 w-10 place-items-center rounded-md border border-white/20 bg-black/80 text-white backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white hover:text-black focus-visible:border-white focus-visible:outline-none shadow-md"
+              className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-md border border-white/20 bg-black/80 text-white backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white hover:text-black focus-visible:border-white focus-visible:outline-none shadow-md"
             >
               {link.icon}
             </Link>
           ))}
+        </div>
+
+        <div className="hidden md:flex items-center justify-end gap-2">
+          <ThemeToggle />
+          <LanguageSwitcher />
         </div>
       </div>
     </nav>

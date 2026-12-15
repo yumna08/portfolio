@@ -33,7 +33,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
       whileTap={{ scale: 0.95 }}
       className={
         className ||
-        `flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-xs shadow-xl backdrop-blur-md border transition-all duration-300 ${
+        `flex items-center gap-1.5 sm:gap-2 rounded-full px-2.5 py-1 sm:px-3 sm:py-1.5 font-mono text-xs shadow-xl backdrop-blur-md border transition-all duration-300 ${
           isTicket
             ? "bg-[#2a2118] text-[#f4ead7] border-[#5a4838]/70 hover:bg-[#1f1711] shadow-[0_4px_16px_rgba(42,33,24,0.35)]"
             : "bg-black/80 text-white border-white/30 hover:bg-white/20 hover:border-white/50 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
@@ -42,8 +42,9 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
     >
       <div className="flex items-center gap-1.5">
         <span className={`inline-block h-2 w-2 rounded-full ${isTicket ? "bg-[#d97706]" : "bg-emerald-400"} animate-pulse`} />
-        <span className="font-bold tracking-widest text-[10px] uppercase">
-          {isTicket ? "TICKET THEME" : "CLASSIC DARK"}
+        <span className="font-bold tracking-wider sm:tracking-widest text-[9px] sm:text-[10px] uppercase whitespace-nowrap">
+          <span className="sm:hidden">{isTicket ? "TICKET" : "DARK"}</span>
+          <span className="hidden sm:inline">{isTicket ? "TICKET THEME" : "CLASSIC DARK"}</span>
         </span>
       </div>
 

@@ -315,7 +315,7 @@ export default function AiAssistant() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open AI assistant"
-          className={`fixed right-4 rtl:right-auto rtl:left-4 top-1/2 z-[70] grid h-14 w-14 -translate-y-1/2 place-items-center border shadow-[0_14px_40px_rgba(0,0,0,0.3)] transition-all duration-300 md:right-6 md:rtl:right-auto md:rtl:left-6 ${isTicket
+          className={`fixed bottom-4 right-4 rtl:right-auto rtl:left-4 z-[70] grid h-12 w-12 place-items-center border shadow-[0_14px_40px_rgba(0,0,0,0.3)] transition-all duration-300 md:bottom-6 md:right-6 md:rtl:right-auto md:rtl:left-6 md:h-14 md:w-14 ${isTicket
               ? "border-[#c5beaa] bg-[#2c2824] text-[#f4efe0] hover:bg-[#f4efe0] hover:text-[#2c2824]"
               : "border-white/30 bg-black text-white hover:bg-white hover:text-black"
             }`}

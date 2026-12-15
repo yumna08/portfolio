@@ -357,7 +357,10 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-hero__meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
   font-family: var(--font-ticket-mono), monospace;
   font-size: 0.65rem;
   letter-spacing: 0.16em;
@@ -602,9 +605,10 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   padding-top: 0.85rem;
   border-top: 1px dashed var(--ticket-line);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem 1rem;
   font-size: 0.65rem;
   color: var(--ticket-muted);
 }
@@ -640,6 +644,13 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
   padding: 4rem 1rem;
   border-bottom: 1px dashed var(--ticket-line);
   position: relative;
+  scroll-margin-top: 6.5rem;
+}
+
+@media (min-width: 768px) {
+  .ticket-section {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
 .ticket-section__inner {
@@ -1473,7 +1484,7 @@ html[data-theme="classic"] .theme-toggle:focus-visible {
 
 .ticket-footer {
   border-top: 1px dashed var(--ticket-line);
-  padding: 2rem 1rem 2.5rem;
+  padding: 2rem 1rem 5rem;
 }
 
 .ticket-footer__inner {

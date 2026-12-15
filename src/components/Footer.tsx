@@ -12,7 +12,7 @@ export default function Footer({ profile }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-transparent py-8">
+    <footer className="border-t border-white/10 bg-transparent pt-8 pb-20 sm:pb-8">
       <div className="container mx-auto flex flex-col items-center justify-between gap-5 px-4 text-center sm:flex-row sm:text-left">
         <p className="text-xs font-black uppercase tracking-[0.28em] text-white">
           {profile.name.toUpperCase()}

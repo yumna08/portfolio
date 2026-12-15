@@ -1,6 +1,8 @@
 "use client";
 
 import { useLanguage } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function TicketNavbar() {
   const { t } = useLanguage();
@@ -15,19 +17,21 @@ export default function TicketNavbar() {
 
   return (
     <nav className="ticket-nav" aria-label="Primary">
-      <div className="ticket-nav__inner flex flex-wrap items-center justify-between gap-y-2">
-        <a href="#home" className="ticket-nav__brand">
+      <div className="ticket-nav__inner flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <a href="#home" className="ticket-nav__brand order-1 shrink-0">
           SY · PASS
         </a>
-        <div className="flex w-full items-center gap-4 md:w-auto md:pr-64">
-          <ul className="ticket-nav__links">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
+        <div className="flex items-center gap-1.5 sm:gap-2 order-2 md:order-3 shrink-0">
+          <ThemeToggle />
+          <LanguageSwitcher />
         </div>
+        <ul className="ticket-nav__links order-3 w-full md:order-2 md:w-auto md:flex-1 md:justify-center">
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   );

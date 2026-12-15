@@ -2,9 +2,12 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useLanguage, LANGUAGES, Language } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
 
 export default function LanguageSwitcher() {
   const { language, setLanguage, currentLanguageOption } = useLanguage();
+  const { theme, mounted } = useTheme();
+  const isTicket = !mounted || theme === "ticket";
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -24,8 +27,13 @@ export default function LanguageSwitcher() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Select Language"
+        aria-expanded={isOpen}
         title="Select Language"
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-white/15 bg-black/40 text-white backdrop-blur-md hover:bg-white/10 hover:border-white/40 transition-all text-xs sm:text-sm font-medium cursor-pointer"
+        className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-md border backdrop-blur-md transition-all text-xs font-medium cursor-pointer ${
+          isTicket
+            ? "border-[#5a4838]/60 bg-[#2a2118] text-[#f4ead7] hover:bg-[#1f1711]"
+            : "border-white/15 bg-black/50 text-white hover:bg-white/10 hover:border-white/40"
+        }`}
       >
         <span className="text-base leading-none">{currentLanguageOption.flag}</span>
         <span className="uppercase tracking-wider text-xs">{currentLanguageOption.code}</span>
@@ -48,6 +56,7 @@ export default function LanguageSwitcher() {
             const isActive = language === lang.code;
             return (
               <button
+                type="button"
                 key={lang.code}
                 onClick={() => {
                   setLanguage(lang.code as Language);
